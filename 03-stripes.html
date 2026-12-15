@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Spot the Stripe · Circuit Quest</title>
+<style>
+
+:root{--ink:#f4f5ff;--dim:#b7c0db;--mint:#58f0cf;--amber:#ffcc63;--line:#343c59;--mono:ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse 620px 410px at 50% 120px,#22214877,transparent),#0c1021;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:620px;padding:18px clamp(13px,4vw,26px) 38px;margin:auto}
+img{display:block;width:clamp(116px,34vw,155px);height:auto;image-rendering:pixelated}
+a{color:var(--mint);text-underline-offset:3px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header a{font-size:.82rem;font-weight:650;text-align:right;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2{font:700 clamp(1.6rem,7.6vw,2.83rem)/1.06 Pixelify,var(--mono);letter-spacing:-.045em}
+h1{margin:24px 0 11px}
+h1 span{color:var(--amber)}
+h2{font-size:clamp(1.55rem,6vw,2.1rem);margin-bottom:9px}
+.intro{color:#dadcf3;font-size:clamp(.92rem,3.85vw,1.08rem)}
+strong{color:var(--ink)}
+button,input,textarea,.stores a{font:inherit;background:#151c33;color:var(--ink);border:1px solid #434c73;border-radius:9px;padding:9px 10px;min-height:45px}
+button,.stores a{font-size:.94rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:hover,.stores a:hover{border-color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.board{margin:17px 0 0;padding:5px clamp(12px,3.75vw,22px) 0;background:#171e39;border:1px solid #404972;border-radius:18px;box-shadow:0 8px 0 #080a14}
+.tag{font:700 .76rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+#reset{background:none;border:0;color:var(--dim);font-size:.84rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.presets,.switches,.inputs,.stores{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.presets{grid-template-columns:repeat(4,minmax(0,1fr))}
+.presets button{font:700 clamp(.82rem,3.5vw,1.02rem) var(--mono);padding:8px 0}
+.presets button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1f1824;box-shadow:inset 0 -4px #d6913e}
+.switches{margin-top:14px;border-radius:10px;background:#0d1225;padding:4px;gap:2px}
+.switches button{background:none;border:1px solid transparent;padding:5px;font-size:.87rem}
+.switches button[aria-pressed=true]{color:var(--mint);background:#213950;border-color:#47818d}
+#assumptions,#target,.scale,.fine,footer,#notice{font-size:.82rem;color:var(--dim)}
+#assumptions{text-align:center;margin:10px auto 12px}
+#feedback{--signal:var(--amber);background:#090f20;border-radius:11px;padding:16px}
+#feedback[data-fit=yes]{--signal:var(--mint)}
+#verdict{color:var(--signal);font-size:.93rem;font-weight:750}
+#target{color:var(--mint)}
+#nominal:before{content:"";display:inline-block;width:4px;height:13px;background:white;margin-right:8px;vertical-align:-1px}
+#current{font:700 clamp(1.48rem,6.15vw,2.08rem)/1.2 var(--mono);letter-spacing:-.05em;margin:5px 0 16px;overflow-wrap:anywhere}
+.gauge{position:relative;height:26px;background:repeating-linear-gradient(90deg,#344063 0 1px,transparent 1px 5%),#191f35;border-radius:4px}
+.gauge *{position:absolute}
+#band{background:#49ffb732;border-inline:1px dashed #69ffdb;inset-block:0;min-width:1px}
+#extent{top:9px;height:8px;min-width:2px;border-radius:4px;background:var(--signal)}
+#point{width:5px;top:4px;bottom:4px;box-shadow:0 0 0 2px #090f20;background:white;transform:translateX(-50%)}
+.scale{font-family:var(--mono);font-size:.73rem;margin-top:4px}
+#nominal,#interval,#error{font-size:.91rem}
+#nominal{color:var(--dim);margin-top:9px}
+#interval{margin-top:5px}
+#error{color:#ffd486}
+summary{cursor:pointer;padding:16px 0;font-size:.94rem;font-weight:650;color:#e2e6ff}
+.inputs{gap:12px;align-items:end}
+label{font-size:.82rem;color:var(--dim);min-width:0}
+input,textarea{display:block;width:100%;min-width:0;margin-top:5px;font-size:1rem;background:#0c1124}
+input:invalid,input[aria-invalid=true]{border-color:#ff967e}
+details .fine,.app .fine{margin:12px 0}
+.task,.math{margin:32px 0 24px}
+.task p,.math p,.app p{color:#cad2eb}
+#share,#apply,.stores a{background:var(--mint);border-color:var(--mint);color:#09172b;font-weight:750}
+#share{width:100%;margin:14px 0 6px}
+.app{border:1px solid #625792;border-radius:16px;padding:19px 19px 5px;background:linear-gradient(120deg,#292046,#181934)}
+.app h2{margin-top:10px}
+.stores{margin-top:17px}
+.stores a{display:grid;place-items:center;text-decoration:none;text-align:center}
+.math p{margin:13px 0}
+.work{font:600 .95rem/1.5 var(--mono);color:var(--amber)!important}
+footer{border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:360px){#feedback{padding:11px}.presets{gap:4px}.presets button{font-size:.78rem}.stores a{padding:7px 4px;font-size:.85rem}#target{font-size:.74rem}.switches button{font-size:.8rem}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.gauge{display:none}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:21px 0 17px}
+h1{margin:0;font-size:clamp(1.65rem,8.25vw,2.8rem)}
+#score{background:#211f3c;padding:7px 10px;border-radius:6px;font:700 .9rem var(--mono);color:var(--amber);white-space:nowrap}
+.eyebrow{font:700 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
+[data-round],#result{border-radius:18px;border:1px solid #384065;background:#151932;padding:clamp(12px,3.7vw,22px);box-shadow:0 6px 0 #070a13;margin:14px 0 12px}
+[data-round] p:not(.eyebrow),#group p,#result p,#key p{color:#c9d1ee;margin-bottom:10px}
+[data-pick]{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:5px;width:100%;background:#0e1228;border:2px solid #40486b;border-radius:13px;margin-top:10px;padding:11px;font:600 .88rem/1.4 system-ui}
+[data-pick] svg{display:block;width:100%;max-width:325px;margin:0 auto 6px}
+[data-pick] b,[data-pick] em{font:800 1.2rem var(--mono)}
+[data-pick] b{padding:5px 0;border-radius:6px;background:#252c50}
+[data-pick]:disabled{cursor:default;opacity:1;color:var(--ink)}
+[data-pick].hit{color:var(--mint);border-color:var(--mint);background:#102931}
+[data-pick].miss{color:#ffb2a2;border-color:#ff8c79;background:#361d2e}
+.explain{margin-top:12px;line-height:1.5;color:#d6dcf5}
+.explain strong{color:var(--mint)}
+.explain a{display:block;margin-top:8px}
+#next,#replay,#copy,#print{width:100%;min-height:46px;margin-top:6px}
+#next,#copy{background:var(--mint);color:#0c1422;font-weight:750}
+#key{margin:14px 0;border-block:1px solid var(--line)}
+#key[open]{padding-bottom:8px}
+#copied:not(:empty){margin-top:10px}
+#fallback{font-size:1rem}
+#group{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;margin:25px 0}
+#group img{width:180px;max-width:100%;margin:auto}
+.paper{display:none}
+#result{scroll-margin-top:12px}
+@media(max-width:525px){#group{grid-template-columns:1fr}#group img{width:225px}}
+@media(max-width:420px){[data-pick]{font-size:.79rem;padding:9px 6px;grid-template-columns:23px minmax(0,1fr) 23px;gap:3px}[data-pick] svg{width:100%}#score{font-size:.8rem}}
+@media(forced-colors:active){[data-pick].hit{outline:3px solid Highlight}}
+@page{margin:15mm}
+@media print{
+ :root{color-scheme:light}
+ body,main{margin:0;padding:0;background:white;color:#111;font:10.5pt/1.3 system-ui;max-width:none}
+ main :is(header,.explain,#score,#next,#result,#key,#app,#print,footer,noscript,[data-pick] em,#group .fine){display:none!important}
+ main :is([data-round],#answers,.paper)[hidden],.paper{display:block!important}
+ main :is(h1,h2,span,b,p,strong,button){color:#111!important}
+ h1,h2{font:800 15pt/1.1 system-ui;margin:0 0 4pt}
+ h1{font-size:19pt}.top{margin:0}
+ [data-round]{box-shadow:none;border:0;margin:8pt 0;padding:7pt 0 0;border-radius:0;border-top:1px solid #888;break-inside:avoid}
+ [data-round] p:not(.eyebrow),.eyebrow{margin:2pt 0;font-size:10pt}
+ [data-pick],[data-pick].hit,[data-pick].miss{display:inline-grid;grid-template-columns:18pt 1fr;width:48%;padding:2pt;border:1px solid #aaa;margin:3pt 0 0;background:none;vertical-align:top;font-size:9pt}
+ [data-pick] b{background:none}[data-pick] svg{max-width:146pt;margin-bottom:1pt;print-color-adjust:exact}
+ #group{display:grid;grid-template-columns:1fr 65pt;margin:6pt 0;gap:6pt;break-inside:avoid}
+ #group img{width:65pt}#group h2{font-size:12pt}#group p{margin:2pt 0}
+ #answers{padding-top:7pt;border-top:1pt dashed #000;break-inside:avoid}
+ #answers h2{font-size:11pt}#answers p{margin:2pt 0;font-size:9pt}
+}
+
+ .lablink{font:650 .9rem/1.4 system-ui,sans-serif;color:#9ee5ff;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+@media print{.lablink{display:none}}
+#group{grid-template-columns:1fr}</style>
+</head>
+<body>
+<main>
+<header><img src="data:image/png;base64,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" width="583" height="163" alt="Circuit Quest"><a class="lablink" href="index.html">← Lab menu</a></header>
+<div class="top"><h1>Spot the <span>Stripe</span></h1><output id="score">0 / 3</output></div>
+<noscript>Choose A or B on paper, then check the answer key at the bottom.</noscript>
+<p class="paper">Circuit Quest · Circle A or B in each round. Fold the answer key under first.</p>
+<section data-round="1" data-answer="A" aria-labelledby="r1">
+  <p class="eyebrow">01 / 03 &nbsp;·&nbsp; The lookalikes</p>
+  <h2 id="r1" tabindex="-1">Which one is 390 Ω?</h2>
+  <p>One stripe changes the resistance by a <strong>factor of 10.</strong></p>
+  <button data-pick="A" data-ohms="390" data-bands="orange white brown gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Brown · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="3900" data-bands="orange white red gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Red · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>A is 390 Ω.</strong> Orange and white give you 39. A brown third band means ×10. The red one on B means ×100, so B is 3,900 Ω.</div>
+</section>
+<section data-round="2" data-answer="B" aria-labelledby="r2">
+  <p class="eyebrow">02 / 03 &nbsp;·&nbsp; The red herring</p>
+  <h2 id="r2" tabindex="-1">Can you find 220 Ω?</h2>
+  <p>Same trick. This time the first two bands are identical to each other.</p>
+  <button data-pick="A" data-ohms="2200" data-bands="red red red gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Red · Red · Red · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="220" data-bands="red red brown gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Red · Red · Brown · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>B is 220 Ω.</strong> Red twice gives you 22. Brown takes it to 220 Ω. A third red band takes it all the way to 2,200 Ω.</div>
+</section>
+<section data-round="3" data-answer="B" aria-labelledby="r3">
+  <p class="eyebrow">03 / 03 &nbsp;·&nbsp; The gold band</p>
+  <h2 id="r3" tabindex="-1">Which keeps the LED in range?</h2>
+  <p>At 5 V, aim for <strong>5–8 mA</strong>. The LED drops 1.9–2.3 V. Gold means either resistor can vary by ±5%.</p>
+  <button data-pick="A" data-ohms="390" data-bands="orange white brown gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Brown · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="430" data-bands="yellow orange brown gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ffe529" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Yellow · Orange · Brown · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>B is 430 Ω.</strong> Both fit with exact parts at a 2.1 V drop. But A (390 Ω) can reach 8.37 mA. B stays at 5.98–7.59 mA. The highest current comes from the lowest LED drop and the lowest resistance. </div>
+</section>
+<button id="next" hidden>Next pair →</button>
+<section id="result" hidden>
+ <h2 tabindex="-1" id="final"></h2>
+ <p id="reward"></p>
+ <button id="replay">Play again</button>
+</section>
+<details id="key">
+ <summary>How to read the four bands</summary>
+ <p>Read toward the gold band. The first two colors give two digits. Multiply that number by the third band’s value.</p>
+ <p><strong>Digits</strong> &nbsp; Red 2 · Orange 3 · Yellow 4 · White 9</p>
+ <p><strong>Multiplier</strong> &nbsp; Brown ×10 · Red ×100</p>
+ <p><strong>Tolerance</strong> &nbsp; Gold ±5%</p>
+ <p>For the LED, divide 1,000 × (supply voltage − LED drop) by resistance in ohms to find milliamps. Test the highest and lowest possible values.</p>
+</details>
+<section id="group">
+ <div><h2>One finger for A. Two for B.</h2>
+ <p>Project one screen. Let everyone vote before you tap.</p>
+ <p class="fine">Free · Ages 13+ · No sign-in</p>
+ <button id="print" hidden>Print quiz &amp; fold-away key</button></div>
+</section>
+<section id="answers">
+ <h2>Answer key</h2>
+ <p>1 · A. 39 × 10 = 390 Ω. B is ten times as large.</p>
+ <p>2 · B. 22 × 10 = 220 Ω. A is 2,200 Ω.</p>
+ <p>3 · B. The 430 Ω part stays between 5.98 and 7.59 mA. The 390 Ω part can reach 8.37 mA when the LED drop and resistance are both at their lowest.</p>
+</section>
+<footer>Made by Circuit Quest · BlackRaven AI<br>The LED example assumes a fixed supply and a simplified LED model.</footer>
+</main>
+
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const rounds = Array.from(document.querySelectorAll('[data-round]'));
+  let index = 0;
+  let points = 0;
+  function reset() {
+    points = index = 0;
+    el('score').textContent = '0 / 3';
+    el('answers').hidden = el('next').hidden = el('result').hidden = true;
+    rounds.forEach((round,i) => {
+      round.hidden = i !== 0;
+      round.querySelector('.explain').hidden = true;
+      round.querySelectorAll('button').forEach(option => {
+        option.disabled = false;
+        option.classList.remove('hit','miss');
+        option.querySelector('em').textContent = '';
+      });
+    });
+  }
+  function answer(round,choice) {
+    const explanation = round.querySelector('.explain');
+    if (round !== rounds[index] || !explanation.hidden) return;
+    const hit = choice.dataset.pick === round.dataset.answer;
+    if (hit) points++;
+    el('score').textContent = points+' / 3';
+    round.querySelectorAll('button').forEach(option => {
+      option.disabled = true;
+      if (option.dataset.pick === round.dataset.answer) {
+        option.classList.add('hit');
+        option.querySelector('em').textContent = '✓';
+      } else if (option === choice) {
+        option.classList.add('miss');
+        option.querySelector('em').textContent = '×';
+      }
+    });
+    explanation.querySelector('span').textContent = hit ? 'Correct! ' : 'You chose '+choice.dataset.pick+'. ';
+    explanation.hidden = false;
+    el('next').textContent = index === rounds.length-1 ? 'See score →' : 'Next pair →';
+    el('next').hidden = false;
+    explanation.focus();
+  }
+  rounds.forEach(round => {
+    round.querySelectorAll('button').forEach(option => {
+      option.addEventListener('click',() => answer(round,option));
+    });
+  });
+  el('next').addEventListener('click',() => {
+    if (el('next').hidden) return;
+    el('next').hidden = rounds[index].hidden = true;
+    index++;
+    if (index < rounds.length) {
+      rounds[index].hidden = false;
+      rounds[index].querySelector('h2').focus();
+      rounds[index].scrollIntoView({block:'nearest'});
+    } else {
+      el('result').hidden = false;
+      el('final').textContent = points+' / 3 · '+['Try the key','One down','Almost there','Perfect run'][points];
+      el('reward').textContent = points===3 ? 'Can a friend match your score without peeking at the key?' : 'Try again with the four-band guide below. The third band tells you what to multiply by.';
+      el('final').focus();
+      el('result').scrollIntoView({block:'start'});
+    }
+  });
+  el('replay').addEventListener('click',() => {
+    reset();
+    el('r1').focus();
+    window.scrollTo(0,0);
+  });
+  el('print').hidden = false;
+  el('print').addEventListener('click',() => window.print());
+  reset();
+})();
+
+</script>
+</body></html>

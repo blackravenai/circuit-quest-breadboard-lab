@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Will it beep? · Circuit Quest</title>
+<style>
+
+:root{color-scheme:dark;--line:#443d63;--gold:#ffda64;--blue:#80e3ff;--mint:#86f6be;--dim:#bdbad5;--panel:#1d1c35;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 75% 3%,#201637 0,transparent 38rem),#100f24;color:#f6f4ff;font:17px/1.48 system-ui,sans-serif}
+main{width:min(890px,92%);margin:auto;padding:0 0 38px}
+header,.extras,.screen,#challenge{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:26px;font-size:.9rem}
+header img{display:block}
+a{color:var(--blue);text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.05}
+h1{font:600 clamp(3.3rem,7.2vw,4.95rem)/1 Pixelify,system-ui,sans-serif;margin:7px 0 12px}
+h1 span,.eyebrow{color:var(--gold)}
+h2{font-size:clamp(1.42rem,4vw,1.85rem);margin-bottom:10px}
+.eyebrow{font:700 .76rem/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+#bench{display:grid;grid-template-columns:1.18fr 1fr;gap:14px 32px;align-items:center}
+.intro{align-self:end}
+.tester{display:contents}
+.control{grid-row:2;align-self:start}
+.board{grid-column:2;grid-row:1/4;align-self:center;padding:12px 14px 8px 8px;background:#292741;border-radius:19px;box-shadow:inset 0 2px #605e7d,inset 0 -5px #1a182e;border:1px solid #655d82;user-select:none}
+.board-labels,.pinrow{display:grid;grid-template-columns:26px repeat(4,1fr);text-align:center;align-items:center;font:600 .88rem var(--mono);color:#c3bedc}
+.board-labels{padding:0 0 5px}
+.trench{height:16px;border-radius:6px;box-shadow:inset 0 2px #070619,0 1px #494665;background:#16152c;margin:5px 0 5px 26px}
+button,label,input,.stores a{font:inherit;cursor:pointer}
+button,.stores a{border-radius:11px;font-weight:700;min-height:46px;border:1px solid #605a88;background:var(--panel);color:#fff;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;z-index:3}
+button:active,.stores a:active{filter:brightness(.84)}
+.pin{height:40px;min-height:0;position:relative;display:grid;place-items:center;border:0;background:transparent;padding:0;isolation:isolate;border-radius:6px}
+.pin:focus-visible{outline-offset:-3px}
+.pin:before{content:"";width:20px;height:20px;background:#100e20;border:2px solid #686588;box-shadow:inset 0 3px #07061b;border-radius:5px;box-sizing:border-box}
+.pin:disabled{cursor:default;opacity:1}
+.pin[data-probe]:before{content:attr(data-probe);width:30px;height:30px;font:900 17px/26px var(--mono);color:#100f24;box-shadow:none}
+.pin[data-probe=A]:before{background:var(--gold);border-color:var(--gold);border-radius:50%}
+.pin[data-probe=B]:before{background:var(--blue);border-color:var(--blue)}
+.pin[data-band]:after{content:"";position:absolute;inset:0 auto 0;left:calc(50% - 5px);width:10px;background:var(--gold);z-index:-1}
+.pin[data-band=B]:after{background:var(--blue)}
+.pin[data-band=joined]:after{background:var(--mint)}
+.pin[data-band]:before{border-color:var(--gold)}
+.pin[data-band=B]:before{border-color:var(--blue)}
+.pin[data-band=joined]:before{border-color:var(--mint)}
+.pin.start:after{top:50%}.pin.end:after{bottom:50%}
+.board-foot{text-align:center;color:#e0dcf8;font-size:.8rem;padding:6px 0 8px;margin-left:10px}
+.meter{background:#0a0f1c;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.screen{color:var(--mint);font:700 1.4rem/1.2 var(--mono);flex-wrap:wrap;gap:5px}
+.indicator{font:700 1.1rem/1.3 var(--mono);letter-spacing:.04em}
+#why{font-size:.98rem;line-height:1.38;color:#eeeafa;margin-top:9px;min-height:2.76em}
+.prompt{font-size:.9rem;margin-bottom:8px;color:var(--dim)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#yes,#a[aria-pressed=true]{color:#191126;background:var(--gold);border-color:var(--gold)}
+#no,#b[aria-pressed=true]{color:#191126;background:var(--blue);border-color:var(--blue)}
+.extras{margin-top:6px;font-size:.92rem}
+.extras label{display:flex;gap:8px;align-items:center;min-height:44px}
+#sound{margin:0;width:19px;height:19px;accent-color:var(--mint)}
+.quiet{background:transparent;color:var(--blue);border:0;padding:0;min-height:44px}
+#challenge{grid-column:1;align-self:start;font-size:.9rem;border-top:1px solid var(--line);flex-wrap:wrap;gap:4px 16px;padding:6px 0}
+#feedback{font-size:.82rem;color:var(--dim);flex:1;min-width:130px}
+#manual{width:100%;background:#111025;color:#fff;border:1px solid #9184ba;padding:8px}
+.next{margin:26px 0 34px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:center}
+.next .eyebrow{margin-bottom:10px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.stores a{display:grid;place-items:center;padding:5px 2px;color:var(--blue);text-decoration:none;font-size:.89rem}
+small{grid-column:1/-1;font-size:.8rem;color:var(--dim)}
+.lesson{max-width:710px;margin:auto}
+.lesson p{margin-top:14px}.fine,footer{font-size:.9rem;color:var(--dim)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:20px}
+@media(hover:hover){button:not(:disabled):hover,.stores a:hover{outline:2px solid var(--blue);outline-offset:-2px}.pin:not(:disabled):hover{background:#ffffff16}}
+@media(max-width:735px){
+body{font-size:16px}main{max-width:490px}header{font-size:.82rem;margin-bottom:16px;padding:12px 0}header img{width:105px;height:auto}
+#bench{display:flex;flex-direction:column;align-items:stretch;gap:12px}.control,.board,.intro,#challenge{align-self:stretch}
+.intro p:last-child{line-height:1.35;font-size:.94rem}h1{font-size:2.86rem;margin:0 0 6px}.eyebrow{font-size:.72rem}
+.meter{padding:12px;margin-bottom:10px}.screen{font-size:1.16rem}#why{font-size:.9rem;margin-top:5px;min-height:0}
+.extras{margin:0 1px -10px}.pin{height:clamp(33px,4.6svh,42px)}
+.next{display:block;padding:18px;margin:14px 0 24px}.stores{margin-top:14px}
+.board{padding:10px 12px 6px 5px}.board-foot{font-size:.76rem}
+}
+#bench noscript{grid-column:1/-1}
+#bench noscript details{margin:10px 0;padding:0 12px;border:1px solid var(--line);border-radius:10px}
+#bench noscript details:target{border-color:var(--gold)}
+#bench noscript summary{line-height:1.45;cursor:pointer;padding:12px 0;color:var(--blue)}
+#bench noscript details p{padding-bottom:14px}
+
+ .lablink{font:650 .9rem/1.4 system-ui,sans-serif;color:#9ee5ff;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+@media print{.lablink{display:none}}
+.lesson{margin-top:32px}</style>
+</head>
+<body>
+<main>
+<header><img width="124" height="35" src="data:image/png;base64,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" alt="Circuit Quest"><a class="lablink" href="index.html">← Lab menu</a></header>
+<section id="bench" aria-labelledby="title">
+<div class="intro">
+<p class="eyebrow">Virtual continuity tester</p>
+<h1 id="title">Will it beep<span>?</span></h1>
+<p>Two probes. One empty breadboard. The meter beeps only if the holes share a metal strip.</p>
+</div>
+<div class="tester" hidden>
+<div class="control">
+<div class="meter" aria-live="polite" aria-atomic="true">
+<div class="screen"><span id="pair">e9 + f9</span><span class="indicator" id="reading">?</span></div>
+<p id="why">The holes are neighbors. Is there metal between them?</p>
+</div>
+<div id="guess" class="actions">
+<button id="yes">Beep</button><button id="no">Silence</button>
+</div>
+<div id="explore" hidden>
+<p class="prompt" id="tip">Select a probe, then tap a new hole.</p>
+<div class="actions" role="group" aria-label="Which probe to move">
+<button id="a" aria-pressed="false">A</button><button id="b" aria-pressed="true">B</button>
+</div>
+</div>
+<div class="extras">
+<label><input type="checkbox" id="sound"> Sound</label>
+<button class="quiet" id="example">Another pair ↻</button>
+</div>
+</div>
+<div class="board" aria-label="Terminal area, positions 9 to 12" role="group">
+<div class="board-labels" aria-hidden="true"><span></span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+<div id="pins"></div>
+<p class="board-foot" id="board-guide">Choose Beep or Silence to reveal the strips.</p>
+</div>
+</div>
+<noscript>
+<p>Try the three pairs on paper. Predict beep or silence before you open each answer.</p>
+<details id="e9-f9"><summary>e9 + f9 · Across the gap</summary><p>Silence. A gap separates the strip at a9–e9 from the one at f9–j9.</p></details>
+<details id="a9-e9"><summary>a9 + e9 · Opposite ends</summary><p>Beep. A single metal strip links all five holes from a9 to e9.</p></details>
+<details id="e9-e12"><summary>e9 + e12 · Same letter</summary><p>Silence. The two numbers put the probes on different strips, a9–e9 and a12–e12.</p></details>
+</noscript>
+</section>
+<section class="lesson" aria-labelledby="rule">
+<h2 id="rule">Which breadboard holes are connected?</h2>
+<p>On this board, <strong>a9 through e9</strong> share one metal strip. <strong>f9 through j9</strong> share a second strip across the center gap. Move from e9 to e10 and the number changes, so the strip changes too.</p>
+<p><strong>Try a trick.</strong> Find the two holes that are farthest apart on one strip. Then find two neighbors that never share a strip. Can you explain both results without using the word “distance”?</p>
+<p>For a group vote, ask for thumbs up for beep or down for silence. Reveal the strips, then let someone choose the next pair.</p>
+<p class="fine">This free browser exercise models the terminal area of an empty board. It leaves out power rails, wires and components. Layouts can vary. The diagram is a teaching model made by Circuit Quest.</p>
+</section>
+<footer>Made by Circuit Quest · BlackRaven AI</footer>
+</main>
+
+<script>
+(() => {
+  'use strict'
+  const el = id => document.getElementById(id)
+  const letters = 'abcdefghij'
+  const numbers = [9, 10, 11, 12]
+  const examples = [['e9', 'f9'], ['a10', 'e10'], ['d11', 'd12'], ['f12', 'j12'], ['c10', 'h10'], ['b11', 'd11']]
+  const pins = new Map()
+  const strip = address => (letters.indexOf(address[0]) < 5 ? 'a' : 'f') + address.slice(1)
+  const ends = address => {
+    const part = strip(address)
+    return part + '–' + (part[0] === 'a' ? 'e' : 'j') + part.slice(1)
+  }
+  const hole = i => i >= 0 && i < 40
+  let pair, guessing, probe, index = 0, audio
+  const activePair = () => pair.join(' + ')
+  const connected = () => strip(pair[0]) === strip(pair[1])
+  function playTone() {
+    if (!el('sound').checked || !connected()) return
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)()
+      if (audio.state === 'suspended') audio.resume().catch(() => {})
+      const source = audio.createOscillator(), level = audio.createGain(), at = audio.currentTime
+      source.type = 'sine'
+      source.frequency.value = 890
+      level.gain.setValueAtTime(0, at)
+      level.gain.linearRampToValueAtTime(0.065, at + 0.012)
+      level.gain.setValueAtTime(0.065, at + 0.14)
+      level.gain.linearRampToValueAtTime(0, at + 0.18)
+      source.connect(level).connect(audio.destination)
+      source.start(at)
+      source.stop(at + 0.19)
+    } catch {
+      el('sound').checked = false
+      el('sound').disabled = true
+      el('sound').parentElement.append(' unavailable')
+    }
+  }
+  function markPins() {
+    for (const [name, pin] of pins) {
+      const here = pair.indexOf(name)
+      const side = pair.findIndex(v => strip(v) === strip(name))
+      const badge = here === -1 ? '' : 'AB'[here]
+      if (badge) pin.dataset.probe = badge
+      else delete pin.dataset.probe
+      if (!guessing && side !== -1) pin.dataset.band = connected() ? 'joined' : 'AB'[side]
+      else delete pin.dataset.band
+      pin.setAttribute('aria-label', name + (badge ? ', probe ' + badge : '') +
+        (!guessing && side !== -1 ? ', on strip ' + ends(name) : ''))
+      pin.disabled = guessing
+      pin.tabIndex = name === pair[probe] ? 0 : -1
+    }
+    el('pair').textContent = activePair()
+    for (const [i, id] of ['a', 'b'].entries()) {
+      el(id).textContent = id.toUpperCase() + ' · ' + pair[i]
+      el(id).setAttribute('aria-pressed', String(probe === i))
+    }
+    el('board-guide').textContent = guessing ? 'Choose Beep or Silence to reveal the strips.' :
+      'Tap a hole to move ' + 'AB'[probe] + '. Or use arrow keys and Enter.'
+    el('tip').textContent = 'Moving ' + 'AB'[probe] + '. Select the other probe to switch.'
+  }
+  function ask(next) {
+    pair = [...next]
+    guessing = true
+    probe = 1
+    markPins()
+    el('guess').hidden = false
+    el('explore').hidden = true
+    el('reading').textContent = '?'
+    el('why').textContent = 'Are ' + pair[0] + ' and ' + pair[1] + ' connected under the plastic?'
+  }
+  function reveal(answer) {
+    const first = guessing
+    guessing = false
+    el('guess').hidden = true
+    el('explore').hidden = false
+    markPins()
+    const verdict = first ? (answer === connected() ? 'You got it. ' : 'Here’s why. ') : ''
+    el('reading').textContent = connected() ? 'BEEP' : 'SILENCE'
+    const crossed = strip(pair[0])[0] !== strip(pair[1])[0]
+    const why = connected() ? 'Both probes touch the same strip, ' + ends(pair[0]) + '.' :
+      (crossed ? 'The center gap separates ' : 'Different numbers put the probes on different strips, ') +
+      ends(pair[0]) + ' and ' + ends(pair[1]) + '.'
+    el('why').textContent = verdict + why
+    playTone()
+    if (first) el('b').focus({preventScroll:true})
+  }
+  function choose(name) {
+    if (guessing) return
+    const hit = pair.indexOf(name)
+    if (hit !== -1) {
+      probe = hit
+      markPins()
+      el('tip').textContent = 'Probe ' + 'AB'[probe] + ' selected. Tap an empty hole to move it.'
+      return
+    }
+    pair[probe] = name
+    reveal()
+  }
+  for (const [row, letter] of [...letters].entries()) {
+    if (letter === 'f') {
+      const gap = document.createElement('div')
+      gap.className = 'trench'
+      gap.setAttribute('aria-hidden', 'true')
+      el('pins').append(gap)
+    }
+    const line = document.createElement('div')
+    line.className = 'pinrow'
+    const label = document.createElement('span')
+    label.textContent = letter
+    label.setAttribute('aria-hidden', 'true')
+    line.append(label)
+    for (const [column, number] of numbers.entries()) {
+      const name = letter + number
+      const pin = document.createElement('button')
+      pin.type = 'button'
+      pin.className = 'pin' + ('af'.includes(letter) ? ' start' : 'ej'.includes(letter) ? ' end' : '')
+      pin.title = name
+      pin.addEventListener('click', () => choose(name))
+      pin.addEventListener('keydown', event => {
+        const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-4, ArrowDown:4}[event.key]
+        if (!delta) return
+        event.preventDefault()
+        const target = row * 4 + column + delta
+        if (!hole(target) || column === 3 && delta === 1 || column === 0 && delta === -1) return
+        const next = pins.get(letters[Math.floor(target / 4)] + numbers[target % 4])
+        for (const button of pins.values()) button.tabIndex = button === next ? 0 : -1
+        next.focus()
+      })
+      pins.set(name, pin)
+      line.append(pin)
+    }
+    el('pins').append(line)
+  }
+  el('yes').addEventListener('click', () => reveal(true))
+  el('no').addEventListener('click', () => reveal(false))
+  for (const [i,id] of ['a','b'].entries()) {
+    el(id).addEventListener('click', () => {probe = i; markPins()})
+  }
+  el('example').addEventListener('click', () => {
+    do {index = (index + 1) % examples.length} while (examples[index].join('+') === pair.join('+'))
+    ask(examples[index])
+    el('yes').focus({preventScroll:true})
+  })
+  function readPuzzle() {
+    const incoming = location.hash.slice(1).split('-')
+    const valid = incoming.length === 2 && incoming[0] !== incoming[1] && incoming.every(v => pins.has(v))
+    index = Math.max(0, examples.findIndex(x => x.join('-') === incoming.join('-')))
+    ask(valid ? incoming : examples[0])
+  }
+  window.addEventListener('hashchange', readPuzzle)
+  readPuzzle()
+  document.querySelector('.tester').hidden = false
+
+})()
+
+</script>
+</body></html>

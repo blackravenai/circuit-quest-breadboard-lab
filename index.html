@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Three votes at the workbench · Circuit Quest</title>
+<style>
+:root{--ink:#f3f4ff;--night:#0d0f20;--gold:#ffd36a;--mint:#7af2c4;--dim:#c2c7e1;--blue:#91d7ff;--rule:#413e68}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--ink);margin:0;font:17px/1.48 system-ui,sans-serif}
+main{max-width:910px;margin:auto;padding:18px clamp(16px,4vw,40px) 42px}
+header,.byline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--rule);padding:0 0 16px}
+img{width:146px;height:auto;image-rendering:pixelated}
+.tag,.num,.time{font:700 .83rem/1.5 ui-monospace,monospace;letter-spacing:.05em;color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:clamp(2.35rem,6.15vw,3.8rem);letter-spacing:-.055em;line-height:1.03;margin:25px 0 15px}
+h2{font-size:1.35rem;line-height:1.12;letter-spacing:-.025em}
+p{color:var(--dim);max-width:68ch}b,strong{color:var(--ink)}
+a{color:var(--blue);text-underline-offset:4px}
+.deck{display:grid;gap:14px;margin:24px 0 19px}
+.card{border:1px solid var(--rule);border-radius:18px;display:grid;grid-template-columns:42px 1fr max-content;gap:13px;align-items:center;color:var(--ink);padding:18px;background:#191931;text-decoration:none}
+.num{border-radius:9px;background:var(--gold);color:#151322;display:grid;place-items:center;height:42px;font-size:1.2rem}
+.card:nth-child(2) .num{background:var(--blue)}.card:nth-child(3) .num{background:var(--mint)}
+.card p{font-size:.96rem;margin-top:5px}.card:hover{border-color:var(--blue)}.time{white-space:nowrap}
+details{border-top:1px solid var(--rule);padding-block:6px}
+summary{min-height:48px;display:list-item;cursor:pointer;padding:12px 0;color:var(--gold);font-weight:710}
+li{margin-bottom:10px}ol{padding-left:24px}
+details p{margin:0 0 12px}footer{border-top:1px solid var(--rule);margin-top:14px;padding-top:18px;font-size:.91rem}
+.byline{margin:8px 0}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:590px){.card{grid-template-columns:38px 1fr;padding:14px;gap:10px}.time{grid-column:2}.num{height:38px}h2{font-size:1.21rem}header img{width:115px}body{font-size:16px}}
+@media print{.card{break-inside:avoid}footer{display:none}}
+</style>
+</head>
+<body><main>
+<header><img src="data:image/png;base64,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" alt="Circuit Quest"><span class="tag">OFFLINE LAB &nbsp; / &nbsp; 15 MIN</span></header>
+<h1>Three votes at the workbench</h1>
+<p>Can two probes get farther apart and suddenly make a meter beep? Pick a side before you try it. Take turns driving the screen and explaining the result.</p>
+<nav class="deck" aria-label="Lab stations">
+<a class="card" href="01-meter.html"><span class="num">01</span><div><h2>Will it beep?</h2><p>Thumbs up for a beep. Thumbs down for silence. Try e9 and f9, then move B to a9.</p></div><span class="time">3 MIN ↗</span></a>
+<a class="card" href="02-loose-leg.html"><span class="num">02</span><div><h2>One loose leg</h2><p>Hold up one, two or three fingers. Which hole takes you through both resistors?</p></div><span class="time">4 MIN ↗</span></a>
+<a class="card" href="03-stripes.html"><span class="num">03</span><div><h2>Spot the Stripe</h2><p>One finger for A, two for B. The last pair both work on paper. What happens when the parts vary?</p></div><span class="time">6 MIN ↗</span></a>
+</nav>
+<details><summary>Final two minutes · Is 390 Ω the right answer?</summary>
+<p>On paper, a 5 V supply and a 2.1 V LED leave 2.9 V across the resistor. Your choices are 220 Ω, 390 Ω and 1 kΩ. Which puts the current between 5 and 8 mA?</p>
+<details><summary>Reveal the calculation</summary>
+<p>Divide 2,900 by each resistance in ohms. You get 13.18 mA, <strong>7.44 mA</strong> and 2.90 mA. Only 390 Ω fits these exact values.</p>
+<p>Now let the LED drop to 1.9 V and the 390 Ω resistor fall 5% to 370.5 Ω. The current can reach <strong>8.37 mA</strong>. That explains the surprise in the last round. Which assumption changed?</p></details>
+</details>
+<details><summary>Facilitator notes and answer key</summary>
+<p>Unzip the lab before opening it. Use a single shared screen. Sound is optional. Learners can say a choice or write it on paper instead of using hand signals. For the last two stations, print from inside the activity and cover the key until everyone has voted.</p>
+<ol>
+<li><b>Silence, then beep.</b> The center gap separates e9 from f9. A single strip joins e9 to a9. Have someone pick a new silent pair and explain it.</li>
+<li><b>2 · e11.</b> The path runs from X to R1, through the strip at 9 to R2, then to Y on the upper strip at 11. Choice 1 bypasses R2. Choice 3 lands across the gap.</li>
+<li><b>A, B, B.</b> Orange–white–brown gives 390 Ω. Red–red–brown gives 220 Ω. The last question lets the LED drop range from 1.9 to 2.3 V. With ±5% tolerance, 430 Ω gives about 5.98–7.59 mA. The color names are printed under each part.</li>
+</ol>
+<p>Ages 13+ and adults. These examples use an empty breadboard model and simplified LED calculations. No hardware or power supply is needed.</p>
+</details>
+<footer>
+<p>Made by <b>Circuit Quest</b> · BlackRaven AI. All three activities run offline without accounts, ads or analytics.</p>
+<details><summary>Optional mobile app · Internet required</summary>
+<p>Try a blinking LED in Circuit Quest: Learn &amp; Build. At the end of the welcome, choose <b>Or build your first light</b>. The app is free to start with optional purchases. These links carry a shared lab label.</p>
+<a rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_offline_lab&amp;mt=8">App Store ↗</a><a rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_offline_lab">Google Play ↗</a></details></footer>
+</main></body></html>
