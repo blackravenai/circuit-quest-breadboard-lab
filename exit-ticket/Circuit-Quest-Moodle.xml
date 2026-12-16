@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 1 · The gap trick</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>One probe is in e9 on an empty breadboard. Which hole shares a metal strip with it?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>f9</text>
+      <feedback format="plain_text">
+        <text>The center gap splits e9 from f9. Even neighbors can sit on different strips.</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>a9</text>
+      <feedback format="plain_text">
+        <text>The strip joins a9 through e9. Distance can fool you. The center gap stays out of that path.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>e10</text>
+      <feedback format="plain_text">
+        <text>Following the same letter takes you to a different numbered strip.</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 2 · The shortcut</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A resistor has one leg at a9 and the other at d9 on a breadboard. Which part bypasses the resistor?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>The length of its legs</text>
+      <feedback format="plain_text">
+        <text>Changing the lead length would leave the same direct connection underneath.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>The direction of its bands</text>
+      <feedback format="plain_text">
+        <text>Turning this resistor around leaves both leads on the same strip.</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>The metal strip under both legs</text>
+      <feedback format="plain_text">
+        <text>The two ends already share a conductor. The strip bypasses the resistor.</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 3 · The last connection</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A first resistor ends at b9. The second starts at d9, on the same strip. Its loose end must connect to an output at e11. Which empty hole completes the path through both resistors?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="plain_text">
+      <text>b11</text>
+      <feedback format="plain_text">
+        <text>The strip under a11 through e11 connects b11 to e11.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>g11</text>
+      <feedback format="plain_text">
+        <text>The number matches, but g11 sits across the center gap from e11.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>b10</text>
+      <feedback format="plain_text">
+        <text>That hole is on strip 10. You need strip 11 on the same side as e11.</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 4 · One stripe changes</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A four-band resistor reads orange, white, red, gold. Orange and white give 39. Red multiplies by 100. What is the nominal resistance?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>39 Ω</text>
+      <feedback format="plain_text">
+        <text>That is the value before applying the third band. Red multiplies it by 100.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>390 Ω</text>
+      <feedback format="plain_text">
+        <text>That would use a brown multiplier of 10. Here the third band is red.</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>3,900 Ω</text>
+      <feedback format="plain_text">
+        <text>39 × 100 gives 3,900 Ω. Gold tells you the tolerance.</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 5 · The voltage left over</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A 5 V supply powers one LED and a 390 Ω resistor in series. The LED drops 2.1 V. Divide the voltage left for the resistor by its resistance. What is the current in milliamps?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="plain_text">
+      <text>7.44 mA</text>
+      <feedback format="plain_text">
+        <text>The resistor gets 2.9 V. Dividing by 390 Ω gives 0.00744 A, or about 7.44 mA.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>12.82 mA</text>
+      <feedback format="plain_text">
+        <text>That uses all 5 V across the resistor. First subtract the 2.1 V LED drop.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>5.38 mA</text>
+      <feedback format="plain_text">
+        <text>That uses the LED drop itself. The voltage across the resistor is 5 V minus 2.1 V.</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Workbench 6 · The surprise vote</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>At 5 V, an LED drops 1.9 to 2.3 V. A 390 Ω resistor may vary by 5% either way. Which combination produces the highest current?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>2.3 V drop and 370.5 Ω</text>
+      <feedback format="plain_text">
+        <text>The resistance is low, but the larger LED drop leaves less voltage across the resistor.</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>1.9 V drop and 370.5 Ω</text>
+      <feedback format="plain_text">
+        <text>The resistor gets 3.1 V at its lowest resistance. That makes about 8.37 mA, above an 8 mA target.</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>1.9 V drop and 409.5 Ω</text>
+      <feedback format="plain_text">
+        <text>The voltage left over is right for the maximum. A larger resistance reduces current.</text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

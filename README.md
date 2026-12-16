@@ -21,6 +21,14 @@ A 15-minute electronics lab for a club, classroom or kitchen table. One computer
 | 6 min | Spot the Stripe | What can one band change by a factor of ten? |
 | 2 min | Final vote in the menu | How can 390 Ω be right in one example and wrong in another? |
 
+## After the lab · The gap trick
+
+Which hole shares a strip with e9? Try [six short questions in your browser](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/) or [get the standalone practice file](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.1.0/Circuit-Quest-Gap-Trick.html). The file opens offline and explains each choice. Print sheet gives you a handout with no answers.
+
+**For instructors** · [Import guide and key](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/#teachers) · [Moodle XML](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.1.0/Circuit-Quest-Moodle.xml) · [Canvas QTI 1.2 ZIP](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.1.0/Circuit-Quest-Canvas-QTI.zip)
+
+Both imports contain the key. Try an unpublished course first and preview all six one-point questions, feedback and release settings. The files passed local checks. A live course import has not been tested. Use these for practice. The offline quiz saves no results. A course platform can record attempts under its own settings.
+
 ## For hosts
 
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.
