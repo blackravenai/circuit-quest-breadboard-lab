@@ -33,6 +33,10 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [Can a partner read your three-flash code?](pass-the-blink/) Use the BBC micro:bit simulator, a board or the eight printable cards. Send a message, take the gaps out and find out what your partner can still read. Includes an optional memory game and a MakeCode version.
 
+## Digital inputs · Who pressed that?
+
+Why can a switch read zero and still turn a light on? [Test two buttons and try 12 short puzzles](haunted-button/). Use the offline game, print a round, or get the Anki deck and text for Blooket and Quizlet.
+
 ## For hosts
 
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.

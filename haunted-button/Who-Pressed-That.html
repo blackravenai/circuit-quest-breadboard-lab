@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- CQ_OFFLINE_SWITCHES -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120d22">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Who pressed that? · Circuit Quest</title>
+<style>
+:root {color-scheme:dark;--bg:#120d22;--base:#fefaff;--muted:#d0c5e7;--edge:#544372;--mint:#89f2cd;--gold:#ffda60;--sky:#a5e5ff;--panel:#24193c}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font:1rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--base)}
+#app{width:min(100%,620px);margin:auto;padding:clamp(12px,4vw,26px) clamp(14px,4vw,24px) calc(20px + env(safe-area-inset-bottom))}
+header,.flex,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{width:clamp(130px,38vw,174px);height:auto;image-rendering:pixelated}
+button,a{touch-action:manipulation}
+button{font:inherit;border-radius:12px;background:#35284e;border:1px solid #715791;color:var(--base);font-weight:700;cursor:pointer;min-height:51px;padding:11px 16px;line-height:1.2}
+button:hover{filter:brightness(1.09)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+a{color:var(--sky);text-underline-offset:4px}
+#paper{font-size:.84rem;min-height:44px;padding:8px 14px;background:transparent;color:var(--muted)}
+main{margin:1.2em 0}
+h1{font-size:clamp(1.6rem,6.8vw,2.5rem);letter-spacing:-.05em;line-height:1.09;text-wrap:balance}
+.ghost{width:clamp(55px,16vw,88px);flex:none;filter:drop-shadow(0 4px 18px #8760c150)}
+.tag{color:var(--sky);font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;margin-bottom:6px}
+#steps{display:flex;gap:5px;margin:16px 0 8px}
+#steps i{height:6px;flex:1;background:#47345e;border-radius:3px}
+#steps .right{background:var(--mint)}
+#steps .miss{background:#fa9fc6}
+#steps .now{background:var(--gold)}
+#progress{margin:0 0 14px}
+.small,footer{font-size:.85rem;color:var(--muted);line-height:1.52}
+.card{border:1px solid var(--edge);border-radius:19px;padding:clamp(17px,5vw,28px);background:linear-gradient(140deg,#30204b,var(--panel) 68%)}
+h2{font-size:clamp(1.21rem,4.8vw,1.67rem);line-height:1.28;letter-spacing:-.018em;overflow-wrap:anywhere}
+h2:focus,#output:focus{outline:0}
+#topic{color:var(--gold)}
+#ask{min-height:4em}
+#hint{margin:16px 0 0;color:var(--muted)}
+#output{border-top:1px solid #664c85;margin-top:16px;padding-top:14px}
+#answer{color:var(--mint);font-weight:800;letter-spacing:-.025em;font-size:clamp(1.25rem,5vw,1.66rem);overflow-wrap:anywhere}
+#why,#summary,#next{margin-top:8px}
+#rate,.stack{margin-top:17px;display:grid;gap:10px}
+#rate{grid-template-columns:1fr 1fr}
+#rate button{padding-inline:6px;font-size:.96em}
+#reveal,.yellow{display:block;margin-top:16px;width:100%;color:#20132c;background:var(--gold);border-color:var(--gold)}
+.stack .yellow{margin-top:0}
+#yes{color:#112729;background:var(--mint);border-color:var(--mint)}
+#no{color:#ffd4e7;border-color:#ba729b}
+#summary{font-size:1.08rem}
+footer{border-top:1px solid #45315e;flex-wrap:wrap;padding-top:15px;gap:9px}
+#paperdeck,[hidden]{display:none!important}
+@media (max-width:350px){#progress{flex-wrap:wrap;gap:2px}#rate{grid-template-columns:1fr}}
+@page{size:portrait;margin:10mm}
+@media print{
+:root{color-scheme:light}
+body{background:transparent;color:#111;font-family:Arial,sans-serif;margin:0}
+#app{display:none!important}
+#paperdeck{display:block!important}
+.sheet{break-inside:avoid;page-break-inside:avoid}
+.sheet+.sheet{break-before:page;page-break-before:always}
+.paperhead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1pt solid #222;font-size:12pt;padding-bottom:1mm}
+.paperhead strong{font-size:16pt}
+.paperfoot,.sheet>p{font-size:9pt;margin:1.5mm 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:35mm;gap:1.7mm}
+.cell{border:.7pt solid #888;border-radius:1.3mm;break-inside:avoid;display:flex;align-items:start;gap:2mm;padding:2.3mm;line-height:1.23}
+.num{font:bold 9pt monospace;color:#404040;flex:none;padding-top:.3mm}
+.topic{font-weight:bold;display:block;font-size:9pt}
+.ask,.why{font-size:10pt;margin-top:1.5mm}
+.ask{line-height:1.3}
+.key{font-size:10.5pt;display:block}
+.why{font-size:9.2pt}
+}
+</style>
+<noscript><style>@media screen{#play,#end,#paper{display:none}#paperdeck{display:block!important;max-width:620px;padding:1rem;margin:auto}.cell{padding:1em;margin-bottom:.5rem;background:#24193c;border-radius:1rem}.paperhead{display:flex;justify-content:space-between}.sheet>p{margin:1em 0}.topic,.key{color:#ffda60}.num{color:#89f2cd}.paperfoot{margin:1rem 0}}</style></noscript>
+</head>
+<body>
+<div id="app">
+<header><img src="data:image/png;base64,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" width="583" height="163" alt="Circuit Quest"><button type="button" id="paper">Print deck</button></header>
+<main>
+<div class="flex"><div><p class="tag">Arduino · 12 cards</p><h1>Who pressed that?</h1></div><svg viewBox="0 0 16 16" class="ghost" role="img" aria-label="Floatling, the ghost with a loose wire" shape-rendering="crispEdges"><path d="M5 0h6v1h-6zM4 1h1v1h-1zM11 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h2v1h-2zM13 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1z" fill="#0a0515"/><path d="M5 2h2v1h-2zM4 3h1v1h-1z" fill="#ffffff"/><path d="M5 1h6v1h-6zM4 2h1v1h-1zM7 2h5v1h-5zM3 3h1v1h-1zM5 3h8v1h-8zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM3 6h10v1h-10zM3 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM12 7h1v1h-1zM2 8h5v1h-5zM9 8h5v1h-5zM2 9h11v1h-11zM2 10h10v1h-10zM2 11h2v1h-2zM5 11h4v1h-4zM10 11h3v1h-3zM2 12h1v1h-1zM6 12h2v1h-2zM11 12h1v1h-1z" fill="#e6dcff"/><path d="M4 7h1v1h-1zM11 7h1v1h-1z" fill="#ff9ad5"/><path d="M6 5h1v1h-1zM10 5h1v1h-1z" fill="#5ac8fa"/><path d="M7 13h1v1h-1zM7 14h1v1h-1z" fill="#5be37d"/><path d="M13 9h1v1h-1zM12 10h2v1h-2zM13 11h1v1h-1zM12 12h1v1h-1z" fill="#c387ff"/><path d="M7 15h1v1h-1z" fill="#7d8197"/></svg></div>
+<noscript><p>Read the 12 questions below, then check the answer key. Enable JavaScript to play one at a time.</p></noscript>
+<div id="play">
+<div id="steps" aria-hidden="true"></div>
+<div id="progress" class="flex small"><span id="position"></span><span id="misses"></span></div>
+<section class="card" aria-labelledby="ask">
+<p id="topic" class="tag"></p>
+<h2 id="ask" tabindex="-1" aria-describedby="position"></h2>
+<p id="hint" class="small">Say your guess or jot it down first.</p>
+<button type="button" id="reveal">Reveal answer</button>
+<div id="output" tabindex="-1" role="group" aria-labelledby="answer" aria-describedby="why" hidden>
+<p id="answer"></p><p id="why"></p>
+<div id="rate"><button type="button" id="no">Review again</button><button type="button" id="yes">Got it</button></div>
+</div>
+</section>
+</div>
+<section class="card" id="end" aria-labelledby="done" style="margin-top:20px" hidden>
+<p id="round" class="tag"></p><h2 id="done" tabindex="-1" aria-describedby="summary"></h2>
+<p id="summary"></p>
+<div class="stack"><button type="button" id="retry" class="yellow">Repeat missed cards</button><button type="button" id="all">Play all 12 again</button></div>
+<p id="next" class="small">Try Button-Controlled Light in Circuit Quest. Why does a LOW reading turn the LED on?</p>
+</section>
+</main>
+<footer><span>Offline play · No scores saved</span><a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/" target="_blank" rel="noopener noreferrer">Try both switches online ↗</a><span>By BlackRaven AI LLC</span></footer>
+</div>
+<div id="paperdeck"><section class="sheet"><div class="paperhead"><strong>Who pressed that?</strong><span>Questions · 1 / 2</span></div><p>Jot down your answer before checking the key.</p><div class="grid"><div class="cell"><span class="num">01</span><div><span class="topic">Ghost presses</span><p class="ask">A switch is open. Its input has no pull resistor or other connection. What is that state called?</p></div></div>
+<div class="cell"><span class="num">02</span><div><span class="topic">Find the fault</span><p class="ask">What can give a disconnected digital input a defined idle level instead of letting it float?</p></div></div>
+<div class="cell"><span class="num">03</span><div><span class="topic">Read the switch</span><p class="ask">A 5 V Uno button closes to +5 V. With a pull-down, what does the released input read?</p></div></div>
+<div class="cell"><span class="num">04</span><div><span class="topic">Read the switch</span><p class="ask">An input has a pull-up and a button to ground. What does it read while released?</p></div></div>
+<div class="cell"><span class="num">05</span><div><span class="topic">Trace a tap</span><p class="ask">A button closes to +5 V on a 5 V Uno with a pull-down. Read idle, pressed, released in order.</p></div></div>
+<div class="cell"><span class="num">06</span><div><span class="topic">Trace a tap</span><p class="ask">A button connects an INPUT_PULLUP pin to ground. Read idle, pressed, released in order.</p></div></div>
+<div class="cell"><span class="num">07</span><div><span class="topic">One line of code</span><p class="ask">Which Arduino pin mode switches on the built-in pull-up resistor?</p></div></div>
+<div class="cell"><span class="num">08</span><div><span class="topic">One line of code</span><p class="ask">Button to ground on pin 2 with INPUT_PULLUP. Which code test is true during a press?</p></div></div>
+<div class="cell"><span class="num">09</span><div><span class="topic">Debug a light</span><p class="ask">Button to ground with INPUT_PULLUP. Code lights an LED on a HIGH input. When will it glow?</p></div></div>
+<div class="cell"><span class="num">10</span><div><span class="topic">Two lights</span><p class="ask">A closes to 5 V with a pull-down. B closes to ground with a pull-up. On a 5 V Uno, press both. Read A and B.</p></div></div>
+<div class="cell"><span class="num">11</span><div><span class="topic">Spot the timing</span><p class="ask">An idle pin is stable. Its signal flickers as the switch closes. Which contact fault fits?</p></div></div>
+<div class="cell"><span class="num">12</span><div><span class="topic">Choose the fix</span><p class="ask">One tap counts twice because the contacts bounce. Which technique filters the extra changes?</p></div></div>
+</div><div class="paperfoot"><strong>Circuit Quest</strong> &nbsp; · &nbsp; Button-Controlled Light &nbsp; / &nbsp; BlackRaven AI LLC</div></section><section class="sheet"><div class="paperhead"><strong>Who pressed that?</strong><span>Answer key · 2 / 2</span></div><p>Check the reasoning, then retry any misses.</p><div class="grid"><div class="cell"><span class="num">01</span><div><strong class="key">Floating</strong><p class="why">There is no defined idle level. The pin can return either value, even if it looks steady for a while.</p></div></div>
+<div class="cell"><span class="num">02</span><div><strong class="key">A pull-up or pull-down</strong><p class="why">An internal or external pull resistor gives the input a default reading while the switch is open.</p></div></div>
+<div class="cell"><span class="num">03</span><div><strong class="key">LOW</strong><p class="why">The open switch disconnects +5 V. The pull-down links the input to ground.</p></div></div>
+<div class="cell"><span class="num">04</span><div><strong class="key">HIGH</strong><p class="why">The open switch disconnects ground. The pull-up holds the input high.</p></div></div>
+<div class="cell"><span class="num">05</span><div><strong class="key">0 → 1 → 0</strong><p class="why">The button overrides the pull-down during a press. Zero is LOW and one is HIGH.</p></div></div>
+<div class="cell"><span class="num">06</span><div><strong class="key">1 → 0 → 1</strong><p class="why">The built-in resistor holds the input high at rest. Pressing connects it to ground.</p></div></div>
+<div class="cell"><span class="num">07</span><div><strong class="key">INPUT_PULLUP</strong><p class="why">For digital pin 2, use pinMode(2, INPUT_PULLUP). A button to ground can now register a press as LOW.</p></div></div>
+<div class="cell"><span class="num">08</span><div><strong class="key">digitalRead(2) == LOW</strong><p class="why">Grounding pin 2 produces a zero. Comparing that reading with LOW turns it into a true pressed flag.</p></div></div>
+<div class="cell"><span class="num">09</span><div><strong class="key">While released</strong><p class="why">The test is backwards for a press. Change the test to LOW to light the LED while the button is down.</p></div></div>
+<div class="cell"><span class="num">10</span><div><strong class="key">A = 1 and B = 0</strong><p class="why">The readings are opposite. Both LEDs can still turn on if each program tests for its own pressed state.</p></div></div>
+<div class="cell"><span class="num">11</span><div><strong class="key">Contact bounce</strong><p class="why">The contacts can briefly separate and reconnect during one physical tap. A floating pin can drift even while untouched.</p></div></div>
+<div class="cell"><span class="num">12</span><div><strong class="key">Debouncing</strong><p class="why">Wait for the new reading to settle before accepting the transition. The pull resistor has a different job, setting the idle level.</p></div></div>
+</div><div class="paperfoot"><strong>Circuit Quest</strong> &nbsp; · &nbsp; Button-Controlled Light &nbsp; / &nbsp; BlackRaven AI LLC</div></section></div>
+<script>
+(() => {
+  'use strict';
+  const id=s=>document.getElementById(s);
+  const get=s=>Array.from(document.querySelectorAll('#paperdeck .'+s),e=>e.textContent);
+  const topics=get('topic'),questions=get('ask'),answers=get('key'),reasons=get('why');
+  const all=questions.map((_,i)=>i);
+  let items=all,marked=[],round=1;
+  const missed=()=>items.filter((_,i)=>marked[i]===false);
+  function start(newItems,restart) {
+    if (!newItems.length) return;
+    items=newItems;
+    marked=[];
+    round=restart?1:round+1;
+    id('end').hidden=true;
+    id('play').hidden=false;
+    render(true);
+  }
+  function render(focus) {
+    const j=marked.length,i=items[j],n=items.length;
+    id('output').hidden=true;
+    id('answer').textContent='';
+    id('why').textContent='';
+    id('reveal').hidden=false;
+    id('hint').hidden=false;
+    id('steps').replaceChildren(...items.map((_,t)=>{
+      const bar=document.createElement('i');
+      bar.className=t===j?'now':t>j?'':marked[t]?'right':'miss';
+      return bar;
+    }));
+    id('position').textContent=(round===1?'Card ':'Review card ')+(j+1)+' of '+n;
+    id('misses').textContent=missed().length+' to review';
+    id('topic').textContent=topics[i];
+    id('ask').textContent=questions[i];
+    if(focus)id('ask').focus();
+  }
+  function grade(gotIt) {
+    if(id('play').hidden||id('output').hidden)return;
+    marked.push(gotIt);
+    if(marked.length<items.length){render(true);return}
+    const count=items.length,left=missed().length;
+    id('play').hidden=true;
+    id('end').hidden=false;
+    id('round').textContent=round===1?'First pass':'Review '+(round-1);
+    id('done').textContent=left?'A little more practice?':'All 12 cards cleared!';
+    id('summary').textContent='You marked '+(count-left)+' of '+count+' correct this round.'+(left?' Try just the ones you missed.':'');
+    id('retry').hidden=!left;
+    id('retry').textContent='Repeat '+left+' missed '+(left===1?'card':'cards');
+    id('done').focus();
+  }
+  id('reveal').onclick=()=>{
+    if(id('play').hidden||id('reveal').hidden)return;
+    const i=items[marked.length];
+    id('hint').hidden=id('reveal').hidden=true;
+    id('answer').textContent=answers[i];
+    id('why').textContent=reasons[i];
+    id('output').hidden=false;
+    id('output').focus();
+  };
+  id('yes').onclick=()=>grade(true);
+  id('no').onclick=()=>grade(false);
+  id('retry').onclick=()=>{if(!id('end').hidden)start(missed(),false)};
+  id('all').onclick=()=>{if(!id('end').hidden)start(all,true)};
+  id('paper').onclick=()=>window.print();
+  render(false);
+})();
+</script>
+</body>
+</html>

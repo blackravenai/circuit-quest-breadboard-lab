@@ -1,0 +1,12 @@
+A switch is open. Its input has no pull resistor or other connection. What is that state called?	Floating. There is no defined idle level. The pin can return either value, even if it looks steady for a while.
+What can give a disconnected digital input a defined idle level instead of letting it float?	A pull-up or pull-down. An internal or external pull resistor gives the input a default reading while the switch is open.
+A 5 V Uno button closes to +5 V. With a pull-down, what does the released input read?	LOW. The open switch disconnects +5 V. The pull-down links the input to ground.
+An input has a pull-up and a button to ground. What does it read while released?	HIGH. The open switch disconnects ground. The pull-up holds the input high.
+A button closes to +5 V on a 5 V Uno with a pull-down. Read idle, pressed, released in order.	0 → 1 → 0. The button overrides the pull-down during a press. Zero is LOW and one is HIGH.
+A button connects an INPUT_PULLUP pin to ground. Read idle, pressed, released in order.	1 → 0 → 1. The built-in resistor holds the input high at rest. Pressing connects it to ground.
+Which Arduino pin mode switches on the built-in pull-up resistor?	INPUT_PULLUP. For digital pin 2, use pinMode(2, INPUT_PULLUP). A button to ground can now register a press as LOW.
+Button to ground on pin 2 with INPUT_PULLUP. Which code test is true during a press?	digitalRead(2) == LOW. Grounding pin 2 produces a zero. Comparing that reading with LOW turns it into a true pressed flag.
+Button to ground with INPUT_PULLUP. Code lights an LED on a HIGH input. When will it glow?	While released. The test is backwards for a press. Change the test to LOW to light the LED while the button is down.
+A closes to 5 V with a pull-down. B closes to ground with a pull-up. On a 5 V Uno, press both. Read A and B.	A = 1 and B = 0. The readings are opposite. Both LEDs can still turn on if each program tests for its own pressed state.
+An idle pin is stable. Its signal flickers as the switch closes. Which contact fault fits?	Contact bounce. The contacts can briefly separate and reconnect during one physical tap. A floating pin can drift even while untouched.
+One tap counts twice because the contacts bounce. Which technique filters the extra changes?	Debouncing. Wait for the new reading to settle before accepting the transition. The pull resistor has a different job, setting the idle level.

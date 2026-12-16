@@ -1,0 +1,12 @@
+Floating	A switch is open. Its input has no pull resistor or other connection. What is that state called?
+A pull-up or pull-down	What can give a disconnected digital input a defined idle level instead of letting it float?
+LOW	A 5 V Uno button closes to +5 V. With a pull-down, what does the released input read?
+HIGH	An input has a pull-up and a button to ground. What does it read while released?
+0 → 1 → 0	A button closes to +5 V on a 5 V Uno with a pull-down. Read idle, pressed, released in order.
+1 → 0 → 1	A button connects an INPUT_PULLUP pin to ground. Read idle, pressed, released in order.
+INPUT_PULLUP	Which Arduino pin mode switches on the built-in pull-up resistor?
+digitalRead(2) == LOW	Button to ground on pin 2 with INPUT_PULLUP. Which code test is true during a press?
+While released	Button to ground with INPUT_PULLUP. Code lights an LED on a HIGH input. When will it glow?
+A = 1 and B = 0	A closes to 5 V with a pull-down. B closes to ground with a pull-up. On a 5 V Uno, press both. Read A and B.
+Contact bounce	An idle pin is stable. Its signal flickers as the switch closes. Which contact fault fits?
+Debouncing	One tap counts twice because the contacts bounce. Which technique filters the extra changes?
