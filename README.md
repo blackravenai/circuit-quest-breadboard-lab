@@ -29,6 +29,10 @@ Which hole shares a strip with e9? Try [six short questions in your browser](htt
 
 Both imports contain the key. Try an unpublished course first and preview all six one-point questions, feedback and release settings. The files passed local checks. A live course import has not been tested. Use these for practice. The offline quiz saves no results. A course platform can record attempts under its own settings.
 
+## Bonus lab · Pass the Blink
+
+[Can a partner read your three-flash code?](pass-the-blink/) Use the BBC micro:bit simulator, a board or the eight printable cards. Send a message, take the gaps out and find out what your partner can still read. Includes an optional memory game and a MakeCode version.
+
 ## For hosts
 
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.
