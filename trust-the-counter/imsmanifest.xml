@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="CQ_COUNT_14" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="CQ_ORG">
+    <organization identifier="CQ_ORG">
+      <title>Trust the counter? Two video puzzles</title>
+      <item identifier="CQ_ITEM" identifierref="CQ_LESSON">
+        <title>Count the hits and repair a circuit</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="CQ_LESSON" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="count.css"/>
+      <file href="count.js"/>
+      <file href="circuit-quest.png"/>
+      <file href="gold.jpg"/>
+      <file href="switch.jpg"/>
+      <file href="gold.mp4"/>
+      <file href="switch.mp4"/>
+    </resource>
+  </resources>
+</manifest>

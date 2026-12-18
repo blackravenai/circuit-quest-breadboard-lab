@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1020">
+<title>Trust the counter? Two video puzzles | Circuit Quest</title>
+<meta name="description" content="Three rounds. Twelve pulses. Play two short electronics puzzles, count what actually happened and decide which circuit needs a fix.">
+
+<link rel="stylesheet" href="count.css">
+<script src="count.js" defer></script>
+</head>
+<body data-mode="practice">
+<main>
+<header><img width="583" height="163" src="circuit-quest.png" alt="Circuit Quest"><span id="progress">CLIP 1 / 2</span></header>
+<h1>Trust the <em>counter?</em></h1>
+<p class="lead" id="lead">Two clips. Both numbers look suspicious. Only one circuit needs a fix.</p>
+<noscript>Turn on JavaScript to play both rounds and see the answer key.</noscript>
+<section id="gold" class="stage" aria-labelledby="q0">
+  <video id="ring" width="1080" height="1920" controls playsinline preload="metadata" poster="gold.jpg" aria-label="A light travels around a ring in three rounds. Count its visits to the star.">
+    <source src="gold.mp4" type="video/mp4">
+
+  </video>
+  <div>
+    <p class="stamp">The ring · 9.5 seconds</p>
+    <h2 id="q0" tabindex="-1">Three rounds. How many hits on gold?</h2>
+    <p>Count every time the moving light lands on the star. Stop at “Beat it.”</p>
+    <div class="tools"><button data-replay="ring">Replay</button><button data-slow="ring" aria-pressed="false">Half speed</button></div>
+    <details><summary>Solve it without video</summary><p>A lap takes 12 steps. In round one the light starts 7 steps from the star and moves 14 steps. In round two it starts 9 away and moves 17. In round three it starts 9 away and moves 23. Count every visit, even a return visit.</p></details>
+    <div class="choices" role="group" aria-labelledby="q0"><button>2</button><button>3</button><button>4</button><button>5</button></div>
+  </div>
+</section>
+<section id="switch" class="stage" aria-labelledby="q1" hidden>
+  <video id="pin" width="1080" height="1920" controls playsinline preload="metadata" poster="switch.jpg" aria-label="A button and its signal trace. Count the times the red cap moves down.">
+    <source src="switch.mp4" type="video/mp4">
+
+  </video>
+  <div>
+    <p class="stamp">The switch · 9.4 seconds</p>
+    <h2 id="q1" tabindex="-1">Twelve pulses. How many real presses?</h2>
+    <p>Watch the red cap. Does it move every time the counter jumps?</p>
+    <div class="tools"><button data-replay="pin">Replay</button><button data-slow="pin" aria-pressed="false">Half speed</button></div>
+    <details><summary>Solve it without video</summary><p>The first eleven spikes arrive while the cap stays up. A pull-down resistor is added. On the next spike the cap goes down. When the cap comes back up the line goes LOW. Count only downward movements.</p></details>
+    <div class="choices" role="group" aria-labelledby="q1"><button>0</button><button>1</button><button>2</button><button>12</button></div>
+  </div>
+</section>
+<section id="diagnosis" aria-labelledby="q2" hidden>
+  <p class="stamp">Last call · The repair bench</p>
+  <h2 id="q2" tabindex="-1">Where would you add a pull-down?</h2>
+  <p id="yourCounts"></p>
+  <p>A pull-down gives a disconnected input a steady LOW. Which count could it fix?</p>
+  <div class="choices wide" role="group" aria-labelledby="q2"><button>The ring</button><button>The switch</button><button>Both</button><button>Neither</button></div>
+</section>
+<p id="mediaNote" role="status"></p>
+<div class="flow"><button id="back" hidden>Back</button><button id="advance" disabled>Next clip →</button></div>
+<section id="done" aria-labelledby="score" hidden>
+  <p class="stamp">Case closed</p>
+  <h2 id="score" tabindex="-1"></h2>
+  <p id="report"></p>
+  <div class="case">
+    <h3>Four hits. Keep the ring.</h3>
+    <p>One hit in each of the first two rounds. Then the light hits on step 9 and returns on step 21. That last lap takes 1.2 seconds.</p>
+    <div class="trace" role="img" aria-label="One hit, one hit, then two hits"><b>01 <i>◆</i></b><b>02 <i>◆</i></b><b>03 <i>◆ ◆</i></b></div>
+  </div>
+  <div class="case">
+    <h3>One press. Fix the switch.</h3>
+    <p>Eleven false pulses arrived while the input was floating. The pull-down holds it LOW until a press connects it to HIGH. Only pulse 12 matches the button.</p>
+    <p class="small">Real switches can also bounce during a press. A pull-down alone won’t debounce one.</p>
+  </div>
+  <p class="ask">Trade places. What could you watch besides the numbers to check a counter?</p>
+  <button id="restart">Play again</button>
+
+</section>
+
+<p class="small" id="status" role="status"></p>
+<footer>Two illustrated puzzles by Circuit Quest · BlackRaven AI LLC</footer>
+</main>
+</body>
+</html>

@@ -39,6 +39,10 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [The lost dot](pass-the-blink/#the-lost-dot) · A partner misses a flash. Can they reconstruct it without asking for a replay? Try eight cut-out cards, then test every gap in a Python notebook.
 
+## Video lab · Trust the counter?
+
+[Count the hits and spot the faulty switch](trust-the-counter/). Two short clips, three calls, one circuit to fix. Play offline with a partner or import the SCORM 1.2 activity into a test course.
+
 ## Digital inputs · Who pressed that?
 
 Why can a switch read zero and still turn a light on? [Test two buttons and try 12 short puzzles](haunted-button/). Use the offline game, print a round, or get the Anki deck and text for Blooket and Quizlet.
@@ -58,6 +62,6 @@ Would perfect resistors fix both lights? [Make a prediction, then test it in Pyt
 
 ## About the files
 
-Made by **Circuit Quest · BlackRaven AI**. The activities have no ads, logins, analytics, network requests or saved scores. The menu has optional online links to our separate mobile app, which offers in-app purchases. The links use a shared campaign label. No guesses or scores go to the stores.
+Made by **Circuit Quest · BlackRaven AI**. The three original offline stations have no ads, logins, analytics, network requests or saved scores. The optional SCORM activity reports completion to its host course. The menu has optional online links to our separate mobile app, which offers in-app purchases. The links use a shared campaign label. No guesses or scores go to the stores.
 
 The three stations are standalone teaching editions of [Will it beep?](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/), [One loose leg](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/one-loose-leg/) and [Spot the Stripe](https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/). The mobile app and its source are separate.
