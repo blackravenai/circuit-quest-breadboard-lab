@@ -33,6 +33,8 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [Can a partner read your three-flash code?](pass-the-blink/) Use the BBC micro:bit simulator, a board or the eight printable cards. Send a message, take the gaps out and find out what your partner can still read. Includes an optional memory game and a MakeCode version.
 
+[Three Blue Flashes](pass-the-blink/blocks/) · Try it in Scratch. Can you make three ones look like one long flash by changing a single block?
+
 [The missing line](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/#missing-line) · Pick a message from three snapshots, then [check all eight in plain Python](pass-the-blink/).
 
 [The lost dot](pass-the-blink/#the-lost-dot) · A partner misses a flash. Can they reconstruct it without asking for a replay? Try eight cut-out cards, then test every gap in a Python notebook.
