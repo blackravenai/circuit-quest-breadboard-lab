@@ -35,6 +35,8 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [The missing line](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/#missing-line) · Pick a message from three snapshots, then [check all eight in plain Python](pass-the-blink/).
 
+[The lost dot](pass-the-blink/#the-lost-dot) · A partner misses a flash. Can they reconstruct it without asking for a replay? Try eight cut-out cards, then test every gap in a Python notebook.
+
 ## Digital inputs · Who pressed that?
 
 Why can a switch read zero and still turn a light on? [Test two buttons and try 12 short puzzles](haunted-button/). Use the offline game, print a round, or get the Anki deck and text for Blooket and Quizlet.

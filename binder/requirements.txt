@@ -1,0 +1,2 @@
+# The Lost Dot uses plain Python. Two Bots uses Matplotlib for its optional chart.
+matplotlib>=3.7,<4

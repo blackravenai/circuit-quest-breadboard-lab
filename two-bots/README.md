@@ -11,6 +11,7 @@ Pip runs on 3.3 V. Pop runs on 5 V. Each needs a series resistor for a red LED. 
 | Format | First move |
 | --- | --- |
 | [Read the notebook](Two-Bots.ipynb) | Predict the result before scrolling past each code cell. Look for the two bars that overlap. |
+| [Try it in Binder](https://mybinder.org/v2/gh/blackravenai/circuit-quest-breadboard-lab/main?urlpath=lab/tree/two-bots/Two-Bots.ipynb) | Run the cells in order and change the supply voltage. This temporary session may take a few minutes to open. Use sample data only and save your work locally. The notebook above includes the results if the server is busy. |
 | [Open in Colab](https://colab.research.google.com/github/blackravenai/circuit-quest-breadboard-lab/blob/main/two-bots/Two-Bots.ipynb) | Change `guess` to 220 or 430, then run the first cell. Google may require a sign-in to run code. |
 | [Get the Python notebook](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.3.0/Two-Bots.ipynb) | In Jupyter, use Python 3 and run the cells in order. The optional plot uses Matplotlib. |
 | [Download the CSV](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.3.0/Two-Bots-Supply-Sweep.csv) | Open the file in a spreadsheet. Plot `pop_supply_V` against `shared_count`. No coding needed. |

@@ -1,0 +1,181 @@
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "blink",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 10,
+          "row": "e"
+        },
+        "position": [
+          -5.5,
+          0,
+          0
+        ],
+        "value": 220
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 18,
+          "row": "e"
+        },
+        "position": [
+          2.5,
+          0,
+          0
+        ],
+        "value": 220
+      },
+      {
+        "ref": "LED2",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 20,
+          "row": "e"
+        },
+        "position": [
+          4.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D13"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 3,
+          "pin": "anode"
+        },
+        "color": "#ffc93c",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D12"
+        },
+        "to": {
+          "p": 4,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "b"
+        },
+        "to": {
+          "p": 5,
+          "pin": "anode"
+        },
+        "color": "#28bd80",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "tags": [
+      "parity",
+      "LED",
+      "binary"
+    ],
+    "estMinutes": 3,
+    "name": "The lost dot",
+    "code": "// The lost dot | Circuit Quest\n// 1 = green, 0 = red. Count green flashes in groups of four.\n// Set HIDE to 0 to reveal all four. Use 1 to 4 to hide a beat.\nconst int HIDE = 2;\nconst int FIRST = 1;\nconst int SECOND = 0;\nconst int THIRD = 0;\n\nvoid setup() {\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  while (true) {\n    int check = (FIRST + SECOND + THIRD) % 2;\n    if (HIDE != 1) {\n      if (FIRST == 1) {\n        digitalWrite(12, HIGH);\n      } else {\n        digitalWrite(13, HIGH);\n      }\n    }\n    delay(600);\n    digitalWrite(12, LOW);\n    digitalWrite(13, LOW);\n    delay(400);\n    if (HIDE != 2) {\n      if (SECOND == 1) {\n        digitalWrite(12, HIGH);\n      } else {\n        digitalWrite(13, HIGH);\n      }\n    }\n    delay(600);\n    digitalWrite(12, LOW);\n    digitalWrite(13, LOW);\n    delay(400);\n    if (HIDE != 3) {\n      if (THIRD == 1) {\n        digitalWrite(12, HIGH);\n      } else {\n        digitalWrite(13, HIGH);\n      }\n    }\n    delay(600);\n    digitalWrite(12, LOW);\n    digitalWrite(13, LOW);\n    delay(400);\n    if (HIDE != 4) {\n      if (check == 1) {\n        digitalWrite(12, HIGH);\n      } else {\n        digitalWrite(13, HIGH);\n      }\n    }\n    delay(600);\n    digitalWrite(12, LOW);\n    digitalWrite(13, LOW);\n    delay(400);\n    delay(2000);  // end of the group\n  }\n}\n",
+    "summary": "One flash is missing. Can you name its color? In Test, run My code. Then change HIDE from 2 to 0 and run again to check."
+  }
+}

@@ -6,6 +6,8 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 **The rule** · A left dot means **1**. A right dot means **0**. Read the dots in time order, with the buttons facing you.
 
+**Already played?** [The lost dot](#the-lost-dot) adds a fourth light. Now your partner can miss a beat and still solve the message.
+
 ## 1. Read a message · 2 minutes
 
 ![Three snapshots of the LED grid. The first dot is on the left, the second on the right and the last on the left.](signal.png)
@@ -116,6 +118,46 @@ When the clear instruction is removed, the first left pixel stays on. The progra
 | 111 | left, left, left | E |
 
 </details>
+
+## The lost dot
+
+You saw **left · ? · right · left**. Which side lit up while you blinked?
+
+The first three beats carry the message. The last one is a check. Across all four beats, the number of left lights must be even. Zero counts as even.
+
+1. [Print the eight puzzle cards](lost-dot-cards.png) on one portrait sheet, fit to page. Cut off the facilitator strip. One person reads the visible lights and names the gap. The other fills it in.
+2. Translate the first three positions to digits. Left is 1. Right is 0. Keep leading zeros.
+3. Switch roles. Cover one more light. Can two different messages now fit the same clues?
+
+**Text round** · Read the four positions aloud. Each question mark is one missing beat.
+
+A `1?01` · B `?110` · C `1?00` · D `00?0`
+
+E `101?` · F `00?1` · G `?111` · H `010?`
+
+<details>
+<summary>Check the eight cards</summary>
+
+On A, two left lights are already visible. Another would make three, so the missing light is on the right. This rule is called **even parity**.
+
+| Card | Clue | Missing side | Four beats | Message |
+| --- | --- | --- | --- | --- |
+| A | `1?01` | Right | `1001` | `100` |
+| B | `?110` | Right | `0110` | `011` |
+| C | `1?00` | Left | `1100` | `110` |
+| D | `00?0` | Right | `0000` | `000` |
+| E | `101?` | Right | `1010` | `101` |
+| F | `00?1` | Left | `0011` | `001` |
+| G | `?111` | Left | `1111` | `111` |
+| H | `010?` | Left | `0101` | `010` |
+
+With two known gaps, each choice for the first gap forces a matching answer for the second. For `1??1`, both `1001` and `1111` work. The same check catches one flipped light but cannot say which light changed.
+
+</details>
+
+**Check all 32 single gaps** · [Read the Python notebook](The-Lost-Dot.ipynb) or [try it in Binder](https://mybinder.org/v2/gh/blackravenai/circuit-quest-breadboard-lab/main?urlpath=lab/tree/pass-the-blink/The-Lost-Dot.ipynb). Run the cells in order. Try another message that starts with zero. Binder opens a temporary public service and can take a few minutes. Use only the sample data. Save a local copy before leaving. The saved results are readable here if the server is busy.
+
+**Play with two colors** · [Turn card A into a two-LED project](phone.md). One light is green and the other red. Can your partner spot the missing beat?
 
 ## Two ways to teach it
 
