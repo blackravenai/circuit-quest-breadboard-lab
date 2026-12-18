@@ -37,6 +37,10 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 Why can a switch read zero and still turn a light on? [Test two buttons and try 12 short puzzles](haunted-button/). Use the offline game, print a round, or get the Anki deck and text for Blooket and Quizlet.
 
+## Python lab · Two Bots
+
+Would perfect resistors fix both lights? [Make a prediction, then test it in Python or a spreadsheet](two-bots/). The notebook includes the results, so a group can read it together without running code.
+
 ## For hosts
 
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.
