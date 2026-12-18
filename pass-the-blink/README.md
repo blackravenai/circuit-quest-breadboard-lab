@@ -6,6 +6,8 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 **The rule** · A left dot means **1**. A right dot means **0**. Read the dots in time order, with the buttons facing you.
 
+**Start with a mystery.** [Play Luna](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?tool=blocks#card=luna). How many lights do you count? Try **Add gaps**. The three digits stay the same. Once you’ve solved it, copy the mystery link for a partner.
+
 **Prefer blocks?** [Three Blue Flashes](blocks/) turns this into a five-minute Scratch puzzle. Change one costume, then see if your partner can tell when the next beat starts.
 
 **Already played?** [The lost dot](#the-lost-dot) adds a fourth light. Now your partner can miss a beat and still solve the message.

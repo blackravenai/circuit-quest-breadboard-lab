@@ -4,6 +4,8 @@
 
 A five-minute Scratch 3 puzzle for two people. One person runs the code. The other watches only the stage. No hardware or phone needed.
 
+[Open the starter in TurboWarp](https://turbowarp.org/editor?project_url=https%3A%2F%2Fraw.githubusercontent.com%2Fblackravenai%2Fcircuit-quest-breadboard-lab%2F0a50ce48e82aaab9f9d685ea6611f91f8b56ef86%2Fpass-the-blink%2Fblocks%2FThree-Blue-Flashes.sb3&project_title=Three+Blue+Flashes) · External editor. If it opens blank, use the file below.
+
 [Download Three Blue Flashes (.sb3)](https://github.com/blackravenai/circuit-quest-breadboard-lab/raw/refs/heads/main/pass-the-blink/blocks/Three-Blue-Flashes.sb3)
 
 Save your current work. In the [Scratch editor](https://scratch.mit.edu/projects/editor/) or the desktop app, choose **File → Load from your computer** and select the download. Loading replaces the open project. Select the **Lights** sprite and open **Code**.
@@ -26,6 +28,12 @@ Keep each beat one second long. Under the green flag, change each one-second wai
 Try `110` or `000`. Ask your partner to decode it, then swap jobs.
 
 </details>
+
+## Trade a mystery round
+
+[Play Luna in a browser](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?tool=blocks#card=luna). Watch once without gaps. Replay with gaps. How many times did the left light come on? Guess the three digits or choose **Show snapshots**.
+
+[Get the eight-project club pack](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/blocks/Pass-the-Blink-Club.zip) for a room full of teams. Each file has a name that hides its digits. In these versions both scripts send the same message, so your partner can compare the timing. Give each pair a different file and keep the host key back.
 
 ## Change the signal, keep the message
 
