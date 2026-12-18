@@ -39,6 +39,10 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [The lost dot](pass-the-blink/#the-lost-dot) · A partner misses a flash. Can they reconstruct it without asking for a replay? Try eight cut-out cards, then test every gap in a Python notebook.
 
+## Pause the build · Blink
+
+[Which hole connects the LED?](blink-check/) Vote before step 5 of a 15-second Circuit Quest clip. The H5P follow-up asks for two holes on the same metal strip.
+
 ## Video lab · Trust the counter?
 
 [Count the hits and spot the faulty switch](trust-the-counter/). Two short clips, three calls, one circuit to fix. Play offline with a partner or import the SCORM 1.2 activity into a test course.

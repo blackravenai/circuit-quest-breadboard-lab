@@ -1,0 +1,28 @@
+{
+  "title": "Which two holes connect to e12?",
+  "license": "U",
+  "authors": [
+    {
+      "name": "BlackRaven AI LLC",
+      "role": "Author"
+    }
+  ],
+  "language": "en",
+  "mainLibrary": "H5P.MultiChoice",
+  "embedTypes": [
+    "iframe"
+  ],
+  "preloadedDependencies": [
+    {
+      "machineName": "H5P.MultiChoice",
+      "majorVersion": 1,
+      "minorVersion": 16
+    },
+    {
+      "machineName": "H5P.Video",
+      "majorVersion": 1,
+      "minorVersion": 6
+    }
+  ],
+  "source": "https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/#blink"
+}

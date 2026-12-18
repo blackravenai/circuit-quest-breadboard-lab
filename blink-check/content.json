@@ -1,0 +1,164 @@
+{
+  "media": {
+    "disableImageZooming": false,
+    "type": {
+      "library": "H5P.Video 1.6",
+      "params": {
+        "visuals": {
+          "fit": true,
+          "controls": true,
+          "poster": {
+            "path": "images/cover.jpg",
+            "mime": "image/jpeg",
+            "width": 1080,
+            "height": 1920
+          }
+        },
+        "playback": {
+          "autoplay": false,
+          "loop": false,
+          "hasNoAutoPause": false
+        },
+        "l10n": {
+          "name": "Video",
+          "loading": "Video player loading...",
+          "noPlayers": "This browser cannot play the clip. Use the question text below.",
+          "noSources": "Video is missing sources.",
+          "aborted": "Media playback has been aborted.",
+          "networkFailure": "Network failure.",
+          "cannotDecode": "Unable to decode media.",
+          "formatNotSupported": "Video format not supported.",
+          "mediaEncrypted": "Media encrypted.",
+          "unknownError": "Unknown error.",
+          "invalidYtId": "Invalid YouTube ID.",
+          "unknownYtId": "Unable to find video with the given YouTube ID.",
+          "restrictedYt": "The owner of this video does not allow it to be embedded."
+        },
+        "a11y": {
+          "videoTrack": [
+            {
+              "label": "English",
+              "kind": "captions",
+              "srcLang": "en",
+              "track": {
+                "path": "captions/blink.vtt",
+                "mime": "text/vtt"
+              }
+            }
+          ]
+        },
+        "sources": [
+          {
+            "path": "videos/workbench.mp4",
+            "mime": "video/mp4"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Circuit Quest guided Blink build",
+        "license": "U",
+        "authors": [
+          {
+            "name": "BlackRaven AI LLC",
+            "role": "Author"
+          }
+        ]
+      },
+      "subContentId": "9e272679-20c5-5088-ac18-52545216f329"
+    }
+  },
+  "overallFeedback": {
+    "overallFeedback": [
+      {
+        "to": 99,
+        "feedback": "Keep the same number and stay on the same side of the gap.",
+        "from": 0
+      },
+      {
+        "to": 100,
+        "feedback": "Exactly. The connected group runs from a12 through e12.",
+        "from": 100
+      }
+    ]
+  },
+  "UI": {
+    "checkAnswerButton": "Check",
+    "submitAnswerButton": "Submit",
+    "showSolutionButton": "Show solution",
+    "tryAgainButton": "Retry",
+    "tipsLabel": "Show tip",
+    "scoreBarLabel": "You got :num out of :total points",
+    "tipAvailable": "Tip available",
+    "feedbackAvailable": "Feedback available",
+    "readFeedback": "Read feedback",
+    "wrongAnswer": "Wrong answer",
+    "correctAnswer": "Correct answer",
+    "shouldCheck": "Should have been checked",
+    "shouldNotCheck": "Should not have been checked",
+    "noInput": "Please answer before viewing the solution",
+    "a11yCheck": "Check the answers. The responses will be marked as correct, incorrect, or unanswered.",
+    "a11yShowSolution": "Show the solution. The task will be marked with its correct solution.",
+    "a11yRetry": "Retry the task. Reset all responses and start the task over again."
+  },
+  "behaviour": {
+    "enableRetry": true,
+    "enableSolutionsButton": true,
+    "enableCheckButton": true,
+    "type": "multi",
+    "singlePoint": true,
+    "randomAnswers": false,
+    "showSolutionsRequiresInput": true,
+    "confirmCheckDialog": false,
+    "confirmRetryDialog": false,
+    "autoCheck": false,
+    "passPercentage": 100,
+    "showScorePoints": true
+  },
+  "confirmCheck": {
+    "header": "Finish?",
+    "body": "Are you sure you wish to finish ?",
+    "cancelLabel": "Cancel",
+    "confirmLabel": "Finish"
+  },
+  "confirmRetry": {
+    "header": "Retry?",
+    "body": "Would you like to try again?",
+    "cancelLabel": "Cancel",
+    "confirmLabel": "Confirm"
+  },
+  "question": "<p>The resistor in the clip ends at <strong>e12</strong>. Ignore the parts for a moment. Which <strong>two</strong> holes share the metal strip with e12?</p><p>Rows a through e are above the center gap. Rows f through j are below. Choose both holes, then check.</p>",
+  "answers": [
+    {
+      "text": "a12",
+      "correct": true,
+      "tipsAndFeedback": {
+        "chosenFeedback": "a12 and e12 sit at opposite ends of the same five-hole strip.",
+        "notChosenFeedback": "a12 and e12 sit at opposite ends of the same five-hole strip."
+      }
+    },
+    {
+      "text": "f12",
+      "correct": false,
+      "tipsAndFeedback": {
+        "chosenFeedback": "The gap separates f12 from e12. Their numbers match but their strips do not.",
+        "notChosenFeedback": "The gap separates f12 from e12. Their numbers match but their strips do not."
+      }
+    },
+    {
+      "text": "e13",
+      "correct": false,
+      "tipsAndFeedback": {
+        "chosenFeedback": "The number changed. This is where the guide places the short leg of the LED.",
+        "notChosenFeedback": "The number changed. This is where the guide places the short leg of the LED."
+      }
+    },
+    {
+      "text": "d12",
+      "correct": true,
+      "tipsAndFeedback": {
+        "chosenFeedback": "d12 shares the strip with e12. That is how the long leg of the LED reaches the resistor.",
+        "notChosenFeedback": "d12 shares the strip with e12. That is how the long leg of the LED reaches the resistor."
+      }
+    }
+  ]
+}
