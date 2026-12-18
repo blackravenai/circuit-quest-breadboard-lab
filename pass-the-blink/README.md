@@ -10,6 +10,8 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 **Prefer blocks?** [Three Blue Flashes](blocks/) turns this into a five-minute Scratch puzzle. Change one costume, then see if your partner can tell when the next beat starts.
 
+**Try Arduino in Wokwi** · [The third light](third-light/) gives you two LEDs to watch and a mystery on the board. Change a single number to test your explanation.
+
 **Already played?** [The lost dot](#the-lost-dot) adds a fourth light. Now your partner can miss a beat and still solve the message.
 
 ## 1. Read a message · 2 minutes

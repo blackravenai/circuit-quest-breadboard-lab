@@ -35,6 +35,8 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [Three Blue Flashes](pass-the-blink/blocks/) · Try it in Scratch. Can you make three ones look like one long flash by changing a single block?
 
+[The third light](pass-the-blink/third-light/) · You added two LEDs to a simulated Uno. Why does a third light blink in time with one of them?
+
 [The missing line](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/#missing-line) · Pick a message from three snapshots, then [check all eight in plain Python](pass-the-blink/).
 
 [The lost dot](pass-the-blink/#the-lost-dot) · A partner misses a flash. Can they reconstruct it without asking for a replay? Try eight cut-out cards, then test every gap in a Python notebook.

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "author": "BlackRaven AI • Circuit Quest",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 42,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": -177,
+      "left": 38,
+      "attrs": {
+        "color": "red",
+        "label": "D13"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": -177,
+      "left": 180,
+      "attrs": {
+        "color": "green",
+        "label": "D12"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r13",
+      "top": -62,
+      "left": 20,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r12",
+      "top": -62,
+      "left": 162,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:13",
+      "r13:2",
+      "red",
+      [
+        "v-20",
+        "*"
+      ]
+    ],
+    [
+      "r13:1",
+      "red:A",
+      "red",
+      []
+    ],
+    [
+      "red:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v14",
+        "h-44",
+        "v118",
+        "*"
+      ]
+    ],
+    [
+      "uno:12",
+      "r12:2",
+      "green",
+      [
+        "v-20",
+        "*"
+      ]
+    ],
+    [
+      "r12:1",
+      "green:A",
+      "green",
+      []
+    ],
+    [
+      "green:C",
+      "uno:GND.2",
+      "black",
+      [
+        "v16",
+        "h132",
+        "v356",
+        "*"
+      ]
+    ]
+  ]
+}
