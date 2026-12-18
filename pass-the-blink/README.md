@@ -46,6 +46,45 @@ while True:
 
 **Without flashing lights** use the [eight message cards](cards.png). Draw three boxes and mark the left or right side of each one. A partner can read the marks at their own pace. For a spoken round, use “left” and “right”.
 
+### The missing line · A two-player debugging round
+
+[Try the three snapshots before you open the answer.](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/#missing-line) No board needed.
+
+1. The sender removes `display.clear()` in the example above and secretly chooses `"100"` or `"101"`. Start with a blank display.
+2. The reader writes down the lights at beats one, two and three. Stop after that first pass. Change the message, restart from blank, and compare the notes.
+3. Can you tell which one came first? Try the same test with `"010"` and `"011"`. Predict how many distinct sequences remain out of the eight possible messages.
+
+<details>
+<summary>Answer and a way to check it in plain Python</summary>
+
+Both first-round codes show **left → both → both**. Both second-round codes show **right → both → both**. Writing to a lit pixel again leaves it lit. Four messages still have their own sequence, so there are six different sequences. Restore `display.clear()` between the two short sleeps to recover all eight.
+
+This small model runs in standard Python 3. Each call starts a fresh display. It samples one frame per beat.
+
+```python
+def trace(code, clear):
+    lit = set()
+    frames = []
+    for digit in code:
+        lit.add("L" if digit == "1" else "R")
+        frames.append("".join(sorted(lit)))
+        if clear:
+            lit.clear()
+    return tuple(frames)
+
+
+for repair in (False, True):
+    groups = {}
+    for n in range(8):
+        bits = format(n, "03b")
+        groups.setdefault(trace(bits, repair), []).append(bits)
+    print(len(groups), "sequences", list(groups.values()))
+```
+
+For a paper round, draw the previous dots again in each new box until someone calls “clear”. The same mistake can happen with two colored LEDs. Which instruction should turn a light off?
+
+</details>
+
 ## 3. Beat your memory · 3 minutes
 
 [Open Echo in the Python Editor](https://python.microbit.org/v/3/#import:#project:XQAAgAAWBQAAAAAAAAA9iImmlGSt1R++5O3lQMGaDN+ry0a39BjXqBAZNoJrFqxbNkxL9wyJByq+DUxC94s7Dy1BhmU2Wdp3V39SmJ6uDVNXSxmEPoFI6GrLQ6hnRciRj5cBwVkNvD1tzHKf5jLo5CniYHA7QIEGWuaxLXltrXDuNmWLLJc4zRV46ytWWSRf8/pJjSv8sishRCYPsO13/upDQQGdHsK4l/67unOmjc1ps1XjxgWCAUYJsnRnzX+c4jMFFfwD+Y0SsDdGk1sYaT5RZia0JXoUnGMYhz79ElSdfk2vtHZxPf8Ulpyma2O9v53O25UGGZ6yCuRItMTVMjSmIjqi2UsbcmBVrkUvOup81xxohx5hc5NKe/9wi2cA3TcuK0hsTQF6QWyn8C331liO6JSQEOVTC2I7u1uCn99Nb/UMjcqj7EuTcii1kD1kv7al5fpFnCcC4VWI3IyLUBxIsYiZH6WARJStl6TxIy//8xB9l3Er5SRy30TGW+HIqmtMx9GtzIMuynFp0GfeogYFUzSigXrGXiroDr4JjTr3DLlUe8TugxQ8vEzkZocB+aSiX6qlflgcNwuXBFf+ONb92f7KJ+GNQK/fXepDSwQJt4DImgyUlOutZ8E9hHEw6IQCpNvYYxwzp7CPp4JNohqmgGG296KPIBWgc6MyJA2ITVto33Nlf+vFW634E7iaNqp6+6Th6fzYGi0JdP/qRU55) or copy [echo.py](echo.py) into a fresh project. Press **Play**, then tap **A** when you see the letter A.
