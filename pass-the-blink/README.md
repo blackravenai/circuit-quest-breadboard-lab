@@ -6,6 +6,10 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 **The rule** · A left dot means **1**. A right dot means **0**. Read the dots in time order, with the buttons facing you.
 
+**Send a password without a word.** [Save the eight cards](cards.png) and print to fit. Sit side by side and keep your card hidden. Tap the table three times, left or right, to match the lights. Your partner writes a digit per tap. Compare your codes and swap roles.
+
+Each card works on paper. For a rematch, cover the lights on your card and scan its square. Play the signal once, then add gaps. Which two cards can look like a single long light? [Try Spark without a camera](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?duel=spark). After the reveal you can send the same pattern in color with the optional Circuit Quest project.
+
 **Code club round** · [Who stole the last digit?](code-club/) Use two pencils to find the bug that makes 100 and 101 look the same, then fix one line of Python.
 
 **Start with a mystery.** [Play Luna](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?tool=blocks#card=luna). How many lights do you count? Try **Add gaps**. The three digits stay the same. Once you’ve solved it, copy the mystery link for a partner.
