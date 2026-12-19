@@ -6,6 +6,8 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 **The rule** · A left dot means **1**. A right dot means **0**. Read the dots in time order, with the buttons facing you.
 
+**Code club round** · [Who stole the last digit?](code-club/) Use two pencils to find the bug that makes 100 and 101 look the same, then fix one line of Python.
+
 **Start with a mystery.** [Play Luna](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?tool=blocks#card=luna). How many lights do you count? Try **Add gaps**. The three digits stay the same. Once you’ve solved it, copy the mystery link for a partner.
 
 **Prefer blocks?** [Three Blue Flashes](blocks/) turns this into a five-minute Scratch puzzle. Change one costume, then see if your partner can tell when the next beat starts.
