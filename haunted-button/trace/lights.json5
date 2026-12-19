@@ -1,0 +1,23 @@
+{
+  "signal": [
+    {
+      "name": "D2",
+      "wave": "1.0..1.01..."
+    },
+    {
+      "name": "LED_X",
+      "wave": "1.0..1.01..."
+    },
+    {
+      "name": "LED_Y",
+      "wave": "0.1..0.10..."
+    }
+  ],
+  "head": {
+    "text": "Which light follows the finger?",
+    "tick": 0
+  },
+  "foot": {
+    "text": "Each column = 100 ms   |   Circuit Quest"
+  }
+}

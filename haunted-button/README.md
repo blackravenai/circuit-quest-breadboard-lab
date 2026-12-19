@@ -31,6 +31,8 @@ B reads zero on a press. A brings the input high and B brings it low. Each sketc
 
 [Both inputs read zero](two-zeros/) · Same supply, same switch position, different resistors. Predict which circuit draws more current, then check both meters in CircuitJS. Includes a projection card and a second round about charge.
 
+[Which light follows the finger?](trace/) · Two simulated LED traces, one backwards light. A three-minute prediction game with an editable WaveDrom diagram and a VCD file.
+
 ## Run or import
 
 **One screen.** Save the HTML and open it in a desktop browser. The deck works offline. For paper, check the print preview and keep the answer key separate.

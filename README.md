@@ -59,6 +59,8 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 [Both inputs read zero](haunted-button/two-zeros/) · Which circuit draws more current? Vote with a partner, then flip two switches in Falstad CircuitJS.
 
+[Which light follows the finger?](haunted-button/trace/) · Compare two LED programs in WaveDrom or a VCD viewer. Can slow sampling hide an entire button press?
+
 ## Python lab · Two Bots
 
 Would perfect resistors fix both lights? [Make a prediction, then test it in Python or a spreadsheet](two-bots/). The notebook includes the results, so a group can read it together without running code.

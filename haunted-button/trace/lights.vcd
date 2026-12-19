@@ -1,0 +1,33 @@
+$comment 12 samples from two simulated button sketches. X and Y are separate runs. 1 means lit. No physical capture. $end
+$date 2026-12-19 $end
+$timescale 1 ms $end
+$version Circuit Quest teaching trace 1 $end
+$scope module buttons $end
+$var wire 1 ! D2 $end
+$var wire 1 " LED_X $end
+$var wire 1 # LED_Y $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+1!
+1"
+0#
+$end
+#200
+0!
+0"
+1#
+#500
+1!
+1"
+0#
+#700
+0!
+0"
+1#
+#800
+1!
+1"
+0#
+#1200
