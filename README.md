@@ -65,6 +65,10 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 Would perfect resistors fix both lights? [Make a prediction, then test it in Python or a spreadsheet](two-bots/). The notebook includes the results, so a group can read it together without running code.
 
+## Family science night · Light the Lab
+
+[Play in two teams](light-the-lab/) or run a silent walk-up quiz. Pick a light code, a switch puzzle and a blink race. Then find one resistor value that works for two robots. The [offline kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.6.0/Circuit-Quest-Light-the-Lab.zip) includes printable voting cards and a host key.
+
 ## For hosts
 
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.
