@@ -41,6 +41,10 @@ Count the flashes of L during one message. Subtract that count from three. A com
 
 </details>
 
+## Can a blink be wrong and still be on time?
+
+[Try the timing test](test/) on a virtual Uno. Catch a 100 ms error even when the next flash starts on time. You’ll need Node.js and Arduino CLI.
+
 Made by BlackRaven AI for Circuit Quest. The browser game and exercise are free. No app required. The optional app offers in-app purchases.
 
 **Reference** · [Uno indicators and pin names](https://docs.wokwi.com/parts/wokwi-arduino-uno) · [LED](https://docs.wokwi.com/parts/wokwi-led) · [Resistor](https://docs.wokwi.com/parts/wokwi-resistor) · [Diagram format](https://docs.wokwi.com/diagram-format)
