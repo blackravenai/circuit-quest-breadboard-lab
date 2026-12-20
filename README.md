@@ -29,6 +29,10 @@ Which hole shares a strip with e9? Try [six short questions in your browser](htt
 
 Both imports contain the key. Try an unpublished course first and preview all six one-point questions, feedback and release settings. The files passed local checks. A live course import has not been tested. Use these for practice. The offline quiz saves no results. A course platform can record attempts under its own settings.
 
+## Beat the Replay · Eight predictions, two clips
+
+[Run the video quiz](beat-the-replay/) with four votes on a motor test bench and four on an LED attack. Includes an offline projector file and a quiz spreadsheet.
+
 ## Split Second · Two players, one keyboard
 
 [Can you win without pressing a key?](split-second/) Play a Scratch reaction duel. Then [catch a biased referee](split-second/uno/) by testing every pair of 8-bit GPIO readings in C++.
