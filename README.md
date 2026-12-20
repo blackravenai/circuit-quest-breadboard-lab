@@ -59,6 +59,8 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 [Both inputs read zero](haunted-button/two-zeros/) · Which circuit draws more current? Vote with a partner, then flip two switches in Falstad CircuitJS.
 
+[Bench Break](haunted-button/bench-break/) · A 90-second show for electronics streams and club nights. Predict which light follows the finger, then catch a missing tap. Four 1080p slides and a host script.
+
 [Which light follows the finger?](haunted-button/trace/) · Compare two LED programs in WaveDrom or a VCD viewer. Can slow sampling hide an entire button press?
 
 ## Python lab · Two Bots

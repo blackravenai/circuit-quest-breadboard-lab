@@ -6,6 +6,8 @@
 
 [Vote online](https://www.blackravenai.com/apps/circuit-quest/haunted-button/#traces) · [Project the diagram](lights.svg) · [Open a waveform in Surfer](https://app.surfer-project.org/?load_url=https://raw.githubusercontent.com/blackravenai/circuit-quest-breadboard-lab/main/haunted-button/trace/lights.vcd&startup_commands=scope_add%20buttons)
 
+**On a big screen?** [Run the two-round vote](../bench-break/) with the same signals. The offline kit includes four 1080p slides and a read-aloud script.
+
 ## A three-minute lab
 
 1. Cover the two light traces. When is the finger down? Which press lasts longer?
