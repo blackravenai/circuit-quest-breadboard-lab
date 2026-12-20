@@ -63,6 +63,10 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 [Which light follows the finger?](haunted-button/trace/) · Compare two LED programs in WaveDrom or a VCD viewer. Can slow sampling hide an entire button press?
 
+## Which motor labels got swapped?
+
+[Catch two misplaced labels in a virtual drone test log](swapped-labels/). Try the opening case on a phone or use the six offline Excel cases to race a partner. Find one reading that proves the swap and another that hides it.
+
 ## Python lab · Two Bots
 
 Would perfect resistors fix both lights? [Make a prediction, then test it in Python or a spreadsheet](two-bots/). The notebook includes the results, so a group can read it together without running code.
