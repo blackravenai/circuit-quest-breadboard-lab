@@ -83,6 +83,8 @@ Can you hear a single video frame? [Listen to four pairs of notes](https://www.b
 
 [Try five connection calls](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/trace/) with a partner. [Inspect the raised-dot model](trace-the-strip/Trace-the-Strip.stl) or [download the STL and paper kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.8.0/Trace-the-Strip.zip). The map includes the two strips used in Blink. No 3D printer needed to play. [Host notes and dimensions](trace-the-strip/).
 
+[One probe lied](trace-the-strip/odd-report.md) · A9 and E9 disagree. J9 says no. Can you tell which report is backwards? Play two rounds, then write a trap for a partner.
+
 ## Read aloud · The Ghost Wire
 
 Pip’s meter beeps across an empty board. Where’s the wire? [Choose what Pip tries next](ghost-wire/story.md#section-1) or [save the free offline story](ghost-wire/). All the clues are in the words.
