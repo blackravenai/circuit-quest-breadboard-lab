@@ -61,6 +61,8 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 Why can a switch read zero and still turn a light on? [Test two buttons and try 12 short puzzles](haunted-button/). Use the offline game, print a round, or get the Anki deck and text for Blooket and Quizlet.
 
+[Banana vs. Spoon](banana-vs-spoon/) · Can a spoon switch off a banana? Identify AND, OR or XOR in two tests. Use a phone, arrow keys or the printable mystery cards.
+
 [Both inputs read zero](haunted-button/two-zeros/) · Which circuit draws more current? Vote with a partner, then flip two switches in Falstad CircuitJS.
 
 [Bench Break](haunted-button/bench-break/) · A 90-second show for electronics streams and club nights. Predict which light follows the finger, then catch a missing tap. Four 1080p slides and a host script.
