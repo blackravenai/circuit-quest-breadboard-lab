@@ -67,6 +67,8 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 [Bench Break](haunted-button/bench-break/) · A 90-second show for electronics streams and club nights. Predict which light follows the finger, then catch a missing tap. Four 1080p slides and a host script.
 
+[Opposite Lights](haunted-button/trace/#opposite-lights) · Cut one sheet in half. Give a card to each player. Can two people get different answers and both be right? [Get the cards](haunted-button/trace/Opposite-Lights-pair.png).
+
 [Which light follows the finger?](haunted-button/trace/) · Compare two LED programs in WaveDrom or a VCD viewer. Can slow sampling hide an entire button press?
 
 ## Which motor labels got swapped?

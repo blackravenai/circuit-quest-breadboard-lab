@@ -37,6 +37,23 @@ None. It ends at 900 ms, just as the next sample is taken. Extend it by one more
 
 </details>
 
+## Opposite Lights
+
+**Can you both be right?** [Save the two cards](Opposite-Lights-pair.png). Print one landscape sheet per pair and cut down the center. No kit, account or app needed. With two screens, give [Player A the original](https://www.blackravenai.com/apps/circuit-quest/haunted-button/#opposites) and [Player B the remix](https://www.blackravenai.com/apps/circuit-quest/haunted-button/#opposites-remix).
+
+1. Keep the two lines of code hidden from each other. Name the light that stays on after you release the button.
+2. Count down together. Say your colors at the same time. If you disagree, compare the two lines before changing your answer.
+3. Scan your own card to check the logic in a browser. For an optional simulator test, copy the project on your phone and open **Bench → Import** in Circuit Quest. On a wide screen the sidebar says **Workbench**.
+
+<details>
+<summary>Partner key and waveform challenge</summary>
+
+Releasing the switch sends D2 HIGH on both cards. Player A compares the input with LOW, so green goes out and **red** stays on. Player B compares with HIGH, so **green** stays on. Pressing the switch reverses the colors.
+
+On the diagram above, A’s green light follows **Y** and B’s follows **X**. Cover the trace labels. Which green light is on at 300 ms? Which one is on at 600 ms? **A at 300 ms, B at 600 ms.**
+
+</details>
+
 ## Try it in the simulator
 
 The data comes from two runs of **Button-Controlled Light** in the Circuit Quest 1.2.0 sketch engine. The same synthetic button inputs drive both runs. Only the comparison changes. Each 100 ms column shows the settled level for that interval. The original sketch ran in AVR8js and the edit in SketchVM. They show neither mechanical bounce nor switching delays.
