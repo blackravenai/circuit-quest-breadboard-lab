@@ -81,6 +81,10 @@ Would perfect resistors fix both lights? [Make a prediction, then test it in Pyt
 
 [Play in two teams](light-the-lab/) or run a silent walk-up quiz. Pick a light code, a switch puzzle and a blink race. Then find one resistor value that works for two robots. The [offline kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.6.0/Circuit-Quest-Light-the-Lab.zip) includes printable voting cards and a host key.
 
+## Music technology · One Bad Beep
+
+[**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.0/One-Bad-Beep.zip).
+
 ## Music technology · One Frame Apart
 
 Can you hear a single video frame? [Listen to four pairs of notes](https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/) and vote for the tightest one. [Download the listening kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.7.0/One-Frame-Apart.zip) for five original WAVs, two Audacity label tracks, a spreadsheet score and a [host key](one-frame/). Silent play works with the frame numbers alone.
