@@ -87,6 +87,10 @@ Would perfect resistors fix both lights? [Make a prediction, then test it in Pyt
 
 [**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip).
 
+## Six stations for a maker night
+
+[Print six QR signs](https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-stations.html) or [pick one prompt to share with a class](https://www.blackravenai.com/apps/circuit-quest/warm-ups/#assign). Two signs fit on a sheet. Ask pairs to vote before they check the result. Give the music stations a silent round with the pitch or timing display. The signs can be saved offline. Each puzzle link needs internet access. No account or app is needed to play.
+
 ## Music production · Fix the fourth note
 
 [Open the mixing room](https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-repair/). Find one early note in a 12-note recording. Slide just that note later, hear your edit and save the repaired mix. [Get three takes, clean mixes and a listening ballot](beat-repair/).
