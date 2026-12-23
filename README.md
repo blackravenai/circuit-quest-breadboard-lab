@@ -103,6 +103,8 @@ Pip’s meter beeps across an empty board. Where’s the wire? [Choose what Pip 
 
 ## For hosts
 
+**Planning a month?** [Choose four weekly puzzles](club-plans/) about robots or tricky switches. Get a ready-made January 2027 calendar, [choose your own dates](https://www.blackravenai.com/apps/circuit-quest/warm-ups/#club) or [import both teaching feeds](https://www.blackravenai.com/apps/circuit-quest/warm-ups/circuit-quest.opml).
+
 - The answer key is folded inside the menu. For a paper backup, use Print in stations 2 and 3 and cover the key.
 - Sound is off by default. Every meter result is visible. The resistor bands have text labels. Spoken or written answers work just as well as hand signals.
 - Each station contains its own styles, drawings and scripts. Each can run on its own. The Lab menu button needs the other files in the same folder.
