@@ -10,7 +10,7 @@ A ten-minute partner activity for the BBC micro:bit. Use the [Python Editor simu
 
 Each card works on paper. For a rematch, cover the lights on your card and scan its square. Play the signal once, then add gaps. Which two cards can look like a single long light? [Try Spark without a camera](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?duel=spark). After the reveal you can send the same pattern in color with the optional Circuit Quest project.
 
-[**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.0/One-Bad-Beep.zip).
+[**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip).
 
 **Code club round** · [Who stole the last digit?](code-club/) Use two pencils to find the bug that makes 100 and 101 look the same, then fix one line of Python.
 

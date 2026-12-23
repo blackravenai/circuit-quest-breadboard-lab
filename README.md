@@ -85,7 +85,7 @@ Would perfect resistors fix both lights? [Make a prediction, then test it in Pyt
 
 ## Music technology · One Bad Beep
 
-[**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.0/One-Bad-Beep.zip).
+[**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip).
 
 ## Music technology · One Frame Apart
 

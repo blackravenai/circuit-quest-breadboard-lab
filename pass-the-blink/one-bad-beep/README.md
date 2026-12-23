@@ -2,7 +2,7 @@
 
 Pip sings three notes. Bo copies them and misses one. **Can you hear a bit flip?**
 
-[Play in a browser](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) · [Get the offline kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.0/One-Bad-Beep.zip)
+[Play in a browser](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) · [Get the offline kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip)
 
 ## Two minutes, one speaker
 
@@ -16,11 +16,21 @@ High is 1 and low is 0. A three-bit message has eight possible patterns. Repeat 
 
 Open a .mid file from the kit in a MIDI editor at 120 BPM. Pip plays on beats 1–3, then rests for one beat. Bo replies in the next bar. The pitches are MIDI 60 and 72, one octave apart. Make the two bars match. Then shift one of Bo’s notes by an octave toward the other pitch and play your new puzzle for a partner. Keep the note lengths the same.
 
+## Take the round to a phone
+
+On a big screen, vote first, then scan the code that appears below the result. Leave it up until everyone who wants it has a copy. The code opens the same light project online. It contains the round name and leaves out the score. No sign-in required.
+
+If the room is offline, keep using the included files. All eight MIDI phrases and matching light projects are in the ZIP.
+
 ## Turn the sound into lights
 
 Choose the matching .ohm.json project in the kit or use **Copy build** after a round. In Circuit Quest, choose **Workbench → Import**. Paste or choose the file, then **Add to your builds → Open designer → Test → My code → Run simulation**.
 
 Watch for green (1) and red (0). The lights give you one second per bit, twice as long as the sound puzzle. Stop and swap the pin number on the matching ROUND line between 12 and 13. Does the new flash match Bo?
+
+### Try the Luna rematch
+
+Open [Luna](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html#luna). Which note did Bo change? After voting, compare your answer with the [Luna light project](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html?build=luna). Turn away from the screen while a partner swaps a pin, then try to spot the changed flash.
 
 ## Answer key
 
