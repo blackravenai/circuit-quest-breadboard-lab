@@ -33,6 +33,31 @@ At 4 V for Pop with ±5% parts, the two ranges overlap from 246 to 272 Ω. At 4.
 
 </details>
 
+## Who gets the third star?
+
+[Play the rematch](https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/) · [Download the video](https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/third-star.mp4) · [Get the captions](https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/third-star.vtt)
+
+**Reset the bench.** Give both bots the 5 V setup from Circuit Quest’s *Even glow* puzzle. Red and blue LEDs start with their own 330 Ω resistors. Red drops 2.0 V and blue drops 3.2 V. The goal is to match their currents.
+
+1. **Vote before the reveal.** Both bots solve it in one change. Pip switches blue to 220 Ω. Pop switches red to 560 Ω. Hold up one finger for Pip or two for Pop. Who gets the closer match?
+2. **Check in pairs.** One partner calculates red current as `3000 / red ohms` in mA. The other calculates blue as `1800 / blue ohms`. Compare the gaps before rounding.
+3. **Find a third fix.** In **Playground → Puzzle Bench → The budget → Even glow**, leave blue at 330 Ω. Can you earn exactly two stars by changing red once? Try 150, 220, 470, 560 or 680 Ω.
+
+<details>
+<summary>Teacher key and scoring</summary>
+
+Both lights must be on and the gap must be at most 1 mA. The app awards one bonus star for two or fewer moves and another for a gap of 0.5 mA or less. Our rematch adds a one-change limit.
+
+| Move | Red (mA) | Blue (mA) | Gap (mA) | Stars |
+| --- | ---: | ---: | ---: | ---: |
+| Pip · blue 220 Ω | 9.09 | 8.18 | 0.91 | 2 |
+| Pop · red 560 Ω | 5.36 | 5.45 | 0.10 | 3 |
+| Third fix · red 470 Ω | 6.38 | 5.45 | 0.93 | 2 |
+
+Pop wins by slowing red down. Ask the group why the pair with the lower currents earned more stars. The game scores the difference between the two currents. Values shown are rounded separately.
+
+</details>
+
 ## Read the data
 
 The [18-row table](Two-Bots-Supply-Sweep.csv) holds Pip at 3.3 V. Each row changes Pop’s fixed supply. The allowed ranges use nominal whole ohms, including both endpoints. Blank shared bounds mean no overlap. The last three columns test a 270 Ω resistor. Decisions use full precision before display rounding.
