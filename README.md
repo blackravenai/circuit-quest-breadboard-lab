@@ -95,6 +95,12 @@ Would perfect resistors fix both lights? [Make a prediction, then test it in Pyt
 
 [Open the mixing room](https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-repair/). Find one early note in a 12-note recording. Slide just that note later, hear your edit and save the repaired mix. [Get three takes, clean mixes and a listening ballot](beat-repair/).
 
+## Pencil vs. Alien · Four taps at a desk
+
+[Try two rounds in 13 seconds](https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/pencil/) with one pencil or a fingertip. After the high chirp, repeat the spacing of the four notes. Can you spot where the longest pause moves?
+
+[Get the audio kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/tag/v1.15.0). Put the call and answer WAVs on separate tracks at zero. Record the class with the answer muted, then switch it on to check the rhythm. The separate timing sheet gives each cue in milliseconds, samples and video frames.
+
 ## Music technology · One Frame Apart
 
 Can you hear a single video frame? [Listen to four pairs of notes](https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/) and vote for the tightest one. [Download the listening kit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.7.0/One-Frame-Apart.zip) for five original WAVs, two Audacity label tracks, a spreadsheet score and a [host key](one-frame/). Silent play works with the frame numbers alone.
