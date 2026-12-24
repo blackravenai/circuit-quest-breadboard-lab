@@ -21,6 +21,8 @@ A 15-minute electronics lab for a club, classroom or kitchen table. One computer
 | 6 min | Spot the Stripe | What can one band change by a factor of ten? |
 | 2 min | Final vote in the menu | How can 390 Ω be right in one example and wrong in another? |
 
+**Can two good swaps miss together?** [Download The 8 mA Trap](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.0.0/Circuit-Quest-8mA-Trap.html) after the final vote. The optional offline file includes eight seconds of recorded Bug Hunt gameplay, three predictions and a host key.
+
 ## After the lab · The gap trick
 
 Which hole shares a strip with e9? Try [six short questions in your browser](https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/) or [get the standalone practice file](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.1.0/Circuit-Quest-Gap-Trick.html). The file opens offline and explains each choice. Print sheet gives you a handout with no answers.
