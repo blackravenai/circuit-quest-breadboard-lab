@@ -22,6 +22,12 @@ At 255 only column 1 lights up. If 1 and 2 had traded places, column 2 would lig
 
 </details>
 
+## Change one number
+
+[Play the three-reading challenge in Sqlime](https://sqlime.org/#gist:d3fc09af9636b163f815fcdb305a0689) · [See the query and answer](https://gist.github.com/blackravenai/d3fc09af9636b163f815fcdb305a0689)
+
+The dial settings 255, 511 and 768 catch five of the six swaps. Change **768** in the first VALUES line. Can you reach **6/6**? For a second round, find the smallest change that works.
+
 ## Try all six cases with SQLite
 
 [Read the worked notebook](Two-Tests.ipynb) · [Run a copy in Colab](https://colab.research.google.com/github/blackravenai/circuit-quest-breadboard-lab/blob/main/swapped-labels/two-tests/Two-Tests.ipynb) (Google sign-in may be required) · [View the SQL](Two-Tests.sql)
