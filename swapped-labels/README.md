@@ -26,6 +26,10 @@ Try 768. Every channel reads 20%, so this test cannot expose any swap. A test wi
 
 </details>
 
+## Can two perfect readings expose the swap?
+
+[Try Robin’s two-test mystery](two-tests/). Vote first, then check six teams in the SQL notebook. The same 36 readings are built in.
+
 ## Five minutes in pairs
 
 1. Give each team a case on **Motor log**. Pick a name in C5. Leave the answer key for later.

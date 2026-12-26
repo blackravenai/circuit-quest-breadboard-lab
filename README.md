@@ -75,6 +75,8 @@ Why can a switch read zero and still turn a light on? [Test two buttons and try 
 
 ## Which motor labels got swapped?
 
+**[Two tests passed. Which labels are wrong?](swapped-labels/two-tests/)** Solve it by eye, then use a single SQLite query to test all six swaps.
+
 [Catch two misplaced labels in a virtual drone test log](swapped-labels/). Try the opening case on a phone or use the six offline Excel cases to race a partner. Find one reading that proves the swap and another that hides it.
 
 ## Python lab · Two Bots
