@@ -12,6 +12,8 @@ Each card works on paper. For a rematch, cover the lights on your card and scan 
 
 [**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip).
 
+[**One lamp, three suspects**](#one-lamp) · The lamp lit up for 1.5 seconds in total. Can you narrow eight cards down to three?
+
 **Code club round** · [Who stole the last digit?](code-club/) Use two pencils to find the bug that makes 100 and 101 look the same, then fix one line of Python.
 
 **Start with a mystery.** [Play Luna](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?tool=blocks#card=luna). How many lights do you count? Try **Add gaps**. The three digits stay the same. Once you’ve solved it, copy the mystery link for a partner.
@@ -197,6 +199,24 @@ input.onButtonPressed(Button.A, function () {
 Change the array to `[4, 0, 0]`. Column 4 is the right edge and column 0 is the left edge.
 
 </details>
+
+## One lamp
+
+Replace the two positions with one red light. **Short means 0** (300 ms). **Long means 1** (900 ms). Ignore the dark gaps.
+
+The lamp flashed three times. A stopwatch counted **1,500 ms of light**. Which three cards could it be? Give your partner one more clue. Only the middle flash was long.
+
+<details>
+<summary>Check the suspects</summary>
+
+Three short flashes would give 900 ms. Replacing one with a long flash adds exactly 600 ms. We need one long flash, so **G** (`100`), **H** (`010`) and **B** (`001`) all fit. The middle flash gives away **H**.
+
+</details>
+
+- **On a computer** · [Save the offline game](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.16.0/One-Lamp.html) and open the HTML file in a browser. Play six mysteries or set any of the eight cards for a partner. Choose **Read the trace** for a still version.
+- **On a phone** · [Save the mystery circuit](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.16.0/One-Lamp.ohm.json). In Circuit Quest, open **Bench → Import**, select the file, then choose **Add to your builds → Open designer**. Run **Test → My code → Run simulation**. Swap two lit delays. Can you change the message and keep the stopwatch reading?
+
+The paper puzzle and browser game work without an app. For the optional simulation, Circuit Quest is free to start with in-app purchases. [App Store](https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_lamp_card&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_lamp_card)
 
 ## Further exploration
 
