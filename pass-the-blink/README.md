@@ -137,6 +137,8 @@ When the clear instruction is removed, the first left pixel stays on. The progra
 
 </details>
 
+**[All three are wrong](three-wrong/)** · Three robots read cards B, E and G. Each flipped a different bit. Can you find the original card? Try three rounds, then invent a fourth with a friend.
+
 ## The lost dot
 
 You saw **left · ? · right · left**. Which side lit up while you blinked?
