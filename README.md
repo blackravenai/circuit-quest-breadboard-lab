@@ -43,6 +43,8 @@ Both imports contain the key. Try an unpublished course first and preview all si
 
 [Can a partner read your three-flash code?](pass-the-blink/) Use the BBC micro:bit simulator, a board or the eight printable cards. Send a message, take the gaps out and find out what your partner can still read. Includes an optional memory game and a MakeCode version.
 
+[**The Lying Light**](pass-the-blink/lying-light/) · Somebody flipped one lamp. Can you fix the whole display with a single tap? Play here, on paper or with 16 coins.
+
 [Three Blue Flashes](pass-the-blink/blocks/) · Try it in Scratch. Can you make three ones look like one long flash by changing a single block?
 
 [The third light](pass-the-blink/third-light/) · You added two LEDs to a simulated Uno. Why does a third light blink in time with one of them?

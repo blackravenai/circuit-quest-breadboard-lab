@@ -12,6 +12,8 @@ Each card works on paper. For a rematch, cover the lights on your card and scan 
 
 [**Can you hear a bit flip?**](https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html) Two robots sing the same three-bit message, but one beep changes. Vote by ear or compare pitches, then try [the eight MIDI puzzles and matching LED projects](https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.13.1/One-Bad-Beep.zip).
 
+[**The Lying Light**](lying-light/) · Somebody flipped one lamp. Can you fix the whole display with a single tap? Play here, on paper or with 16 coins.
+
 [**One lamp, three suspects**](#one-lamp) · The lamp lit up for 1.5 seconds in total. Can you narrow eight cards down to three?
 
 **Code club round** · [Who stole the last digit?](code-club/) Use two pencils to find the bug that makes 100 and 101 look the same, then fix one line of Python.

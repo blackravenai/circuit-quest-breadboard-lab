@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Lying Light • Circuit Quest</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:19px 17px 40px;max-width:500px;background:#0a1025;color:#f0f6ff;font:17px/1.42 system-ui,sans-serif}
+header,.controls{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header,b,a{color:#64f3d9}header,.tag{font:bold 14px monospace;letter-spacing:1px}
+.tag{color:#ffd368}h1{font-size:clamp(29px,8vw,42px);letter-spacing:-1.5px;margin:15px 0 4px;line-height:1.08}p{margin:12px 0}
+section{padding:13px;border:1px solid #425676;border-radius:18px;background:linear-gradient(135deg,#202d52,#151531)}
+#panel{display:grid;grid-template-columns:22px repeat(4,1fr);gap:8px;align-items:center;max-width:334px;margin:auto;text-align:center;font:700 15px monospace;color:#becdea}
+button{background:#33486c;color:white;border:2px solid transparent;font:bold 16px system-ui;cursor:pointer;padding:10px;border-radius:11px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#panel button{position:relative;aspect-ratio:1;padding:0;line-height:1;background:#0b122b;border-color:#384769;display:grid;place-items:center}
+button i{display:grid;place-items:center;width:72%;height:72%;border-radius:50%;background:#23365b;border:3px solid #445b83;font:700 20px monospace;color:#c2d3ed}
+button.on i{background:#ffdb61;color:#221833;border-color:#fff2a3;box-shadow:0 0 15px #f9ca4265}
+#panel .wrong{border-color:#ff90ad}#panel .odd{color:#101431;background:#fda8d2;border-radius:4px}
+#panel .win{border-color:#61ffe9;background:#036862}
+#panel .win:after{content:"✓";position:absolute;top:0;right:3px;color:#e3fff3}
+.controls button{flex:1;font-size:15px}button#go{background:#7aefd7;color:#0b182a}
+button:disabled{opacity:.75;cursor:default}
+#status{min-height:48px;color:#ffdf91;font-weight:600;font-size:16px}
+details{background:#172038;margin:15px 0;padding:12px;border-radius:11px}summary{color:#d9ceff;cursor:pointer;font-weight:700}
+footer{margin-top:22px;border-top:1px solid #455271;padding-top:12px;color:#b9ccea;font-size:14px}a{text-underline-offset:3px}
+aside{display:none}
+@media print{
+ @page{margin:14mm}
+ body{background:white;color:black;max-width:none;padding:0;font:12pt/1.3 system-ui}
+ body>*:not(aside){display:none}aside{display:block}aside h1{font-size:25pt}aside b{color:black}
+ main{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm}
+ article{border:1px dashed #555;text-align:center;padding:3mm}
+ table{margin:1mm auto;border-collapse:collapse;font:15pt monospace}
+ td,th{width:9mm;height:8mm}td{border:1px solid #aaa}th{font-size:11pt}aside div{border-top:1px dashed black;padding-top:3mm;font-size:9pt}
+}
+</style></head><body>
+<header>CIRCUIT QUEST <span id="progress" class="tag">ROUND 1 / 5</span></header>
+<h1>The Lying Light</h1>
+<p>One light flipped. Every row and column should have <b>0, 2 or 4</b> lights on. Tap the light to fix it. Yellow 1 means on.</p>
+<section><div id="panel" role="group" aria-label="Lamp grid"></div>
+<p id="status" role="status" aria-live="polite">Which row has an odd number of ones?</p>
+<div class="controls"><button id="hint">Hint</button><button id="go">New board</button></div></section>
+<details><summary>Why does it work?</summary><p>An even number of ones is called even parity. Flip a single lamp and exactly one row and one column turn odd. Their intersection is the changed lamp. A zero can be the culprit too.</p>
+<p>Try it with coins. Fill the top left 3 × 3 however you like. Use the last column to make each row even, then the last row to make each column even. Look away while a friend flips one coin.</p>
+<p><b>Bonus</b> Flip the four corners of a rectangle. Can you see why the test misses that? Each affected line changes twice, so all counts stay even.</p></details>
+<p><a href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/?duel=spark">Next round · Send three flashes to a friend ↗</a></p>
+<button onclick="window.print()">Print four puzzle cards</button><aside><strong>CIRCUIT QUEST &nbsp; / &nbsp; PASS THE BLINK</strong><h1>The Lying Light</h1><p>One bit flipped on each card. Circle the one digit to change so every row and column has 0, 2 or 4 ones. Mark its replacement. Compare answers with a partner.</p><main><article><b>BOARD 1</b><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>A</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th>B</th><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><th>C</th><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th>D</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>Change ____ to ____</article><article><b>BOARD 2</b><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>A</th><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th>B</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>C</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>D</th><td>0</td><td>0</td><td>1</td><td>0</td></tr></table>Change ____ to ____</article><article><b>BOARD 3</b><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>A</th><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>B</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th>C</th><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th>D</th><td>1</td><td>0</td><td>1</td><td>0</td></tr></table>Change ____ to ____</article><article><b>BOARD 4</b><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>A</th><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th>B</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>C</th><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>D</th><td>0</td><td>1</td><td>1</td><td>0</td></tr></table>Change ____ to ____</article></main><p>Bonus · Can flipping the four corners of a rectangle fool the test? Explain.</p><div>✂ &nbsp; FOLD OR CUT HERE</div><p>1. B3 → 1 &nbsp; • &nbsp; 2. D1 → 1 &nbsp; • &nbsp; 3. A2 → 0 &nbsp; • &nbsp; 4. C1 → 0</p><p>Find the odd row and odd column. They cross at the error. Four corners change two digits on each affected line, so even parity cannot catch that pattern.</p></aside><footer>Made by BlackRaven AI for Circuit Quest. The game above runs offline. No sign-in, timer or tracking. Online links are optional.<p>Try the <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/blob/main/pass-the-blink/phone.md">two-LED project guide</a> or get Circuit Quest on <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_lyinglight_lab&amp;mt=8">iOS</a> or <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dgithub%26utm_medium%3Deducation%26utm_campaign%3Dcq_lyinglight_lab">Android</a>. The app has optional paid features.</p></footer>
+<script>
+const $=id=>document.getElementById(id),letters='ABCD'
+const code=i=>letters[Math.floor(i/4)]+(1+i%4)
+function encode(values){
+ const result=[]
+ for(let r of [...values,values[0]^values[1]^values[2]]){
+  const a=r>>2,b=(r>>1)&1,c=r&1
+  result.push(a,b,c,a^b^c)
+ }
+ return result
+}
+let n=0,answer,board,buttons,solved,clean=0,attempt,previous=-1
+function random(size){return Math.floor(Math.random()*size)}
+function draw(i){
+ const btn=buttons[i]
+ btn.className=board[i]?'on':''
+ btn.innerHTML='<i>'+board[i]+'</i>'
+ btn.setAttribute('aria-label',code(i)+(board[i]?' on':' off'))
+}
+function check(i){
+ if(solved)return
+ if(i!==answer){
+  attempt=true
+  buttons[i].classList.add('wrong')
+  $('status').textContent=code(i)+' would leave an odd count. Try another crossing.'
+  return
+ }
+ solved=true
+ if(!attempt)clean++
+ board[i]^=1
+ draw(i)
+ buttons[i].classList.add('win')
+ $('hint').disabled=true
+ $('go').textContent=n===5?'Play again':'Next round'
+ $('status').textContent=code(i)+' fixed! All lines even. '+(n===5?clean+' of 5 solved without hints or misses.':'Read row A as '+board.slice(0,3).join('')+' plus its check bit.')
+}
+function start(){
+ if(n===5){n=0;clean=0}
+ n++
+ solved=false;attempt=false
+ if(n===1){board=encode([5,3,1]);answer=6}
+ else{board=encode([random(8),random(8),random(8)]);do{answer=random(16)}while(answer===previous)}
+ previous=answer;board[answer]^=1
+ $('progress').textContent='ROUND '+n+' / 5'
+ $('panel').innerHTML='<span></span>'+[1,2,3,4].map(x=>'<span id="col'+x+'">'+x+'</span>').join('')
+ buttons=[]
+ for(let i=0;i<16;i++){
+  if(i%4===0){const row=document.createElement('span');row.id='row'+code(i)[0];row.textContent=code(i)[0];$('panel').append(row)}
+  const b=document.createElement('button');buttons.push(b);draw(i);b.onclick=()=>check(i);$('panel').append(b)
+ }
+ $('hint').disabled=false;$('hint').textContent='Hint'
+ $('go').textContent=n===5?'Start over':'Skip round'
+ $('status').textContent='Which row has an odd number of ones?'
+}
+$('hint').onclick=()=>{
+ attempt=true
+ const [r,c]=code(answer)
+ $('row'+r).className='odd'
+ if($('hint').textContent==='Hint'){
+  $('hint').textContent='Column hint';$('status').textContent='Count row '+r+'. Which column is odd too?'
+ }else{
+  $('col'+c).className='odd';$('status').textContent='Look where row '+r+' meets column '+c+'.';$('hint').disabled=true
+ }
+}
+$('go').onclick=start
+start()
+</script></body></html>
